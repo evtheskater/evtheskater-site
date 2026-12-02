@@ -50,19 +50,20 @@ def main() -> int:
     for p in problems:
         print("skipped", p, file=sys.stderr)
 
+    git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], check=True)
     if all(new[k] == prev.get(k) for k in KEYS):
         print("no change:", ", ".join(f"{k} {new[k]}" for k in KEYS))
-        return 1 if problems else 0
-
-    out = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **new}
-    FILE.write_text(json.dumps(out, indent=2) + "\n")
-    print("wrote", ", ".join(f"{k} {new[k]}" for k in KEYS))
+    else:
+        out = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **new}
+        FILE.write_text(json.dumps(out, indent=2) + "\n")
+        print("wrote", ", ".join(f"{k} {new[k]}" for k in KEYS))
+        if not args.no_push:
+            git("add", "counts.json")
+            git("commit", "-q", "-m", "Update live counts", "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
 
     if not args.no_push:
-        git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], check=True)
-        git("add", "counts.json")
-        git("commit", "-q", "-m", "Update live counts", "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
-        git("push", "-q")
+        # Always push, so a commit left behind by an earlier failed push still goes out.
+        git("push", "-q", "-u", "origin", "main")
         print("pushed")
     return 1 if problems else 0
 
