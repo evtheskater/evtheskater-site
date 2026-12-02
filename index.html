@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>evtheskater</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#081427">
+<link rel="canonical" href="https://evtheskater.com/">
+<!-- link previews when the site is shared in DMs, email and socials -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evtheskater.com/">
+<meta property="og:title" content="evtheskater · NYC freestyle ice skater">
+<meta property="og:description" content="1.5B+ views across YouTube, TikTok and Instagram. Links, live counts, timeline, merch and brand partnerships.">
+<meta property="og:image" content="https://evtheskater.com/assets/photos/home-night-skyline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Everest (@evtheskater): NYC freestyle ice skater. 1.5B+ views across YouTube, TikTok and Instagram. Links, stats, timeline, merch and brand partnerships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a normal multi-page site with a top nav. Each page is a camp on Everest, so moving between
+   tabs climbs (or descends) the mountain: the altimeter, stars, frost and mountain layers follow the page. */
+:root{
+  --night:#040a16;      /* sky at the top of the climb */
+  --abyss:#081427;      /* base sky */
+  --glacier:#7cc7ff;    /* accent: glacier blue */
+  --ice:#cdeeff;        /* icicles, highlights */
+  --snow:#f2faff;       /* primary text */
+  --mist:#93abc8;       /* secondary text */
+  --line:rgba(160,215,255,.2);
+  --slab:rgba(170,220,255,.08);
+  --aurora:#5fe3d6;     /* used once, in the aurora */
+  --bar:64px;           /* top bar height */
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --frost:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .97 0 0 0 0 1 2.4 0 0 0 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --icicles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Crect width='24' height='1.8' rx='.9' fill='%23eaf8ff'/%3E%3Cpath d='M1 1Q4 5 5 9.6Q6 5 9 1ZM11 1Q13.5 3.5 14.5 6.2Q15.5 3.5 18 1ZM19 1Q20.5 2.5 21 4.2Q21.5 2.5 23 1Z' fill='%23cdeeff'/%3E%3C/svg%3E");
+  /* dense frost crust for the wordmark letters */
+  --rime:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.1 0 0 0 -1.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--abyss)}
+body{
+  margin:0;background:var(--abyss);color:var(--snow);
+  font:400 16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+
+/* ---------- atmosphere (fixed layers) ----------
+   These sit at z-index 0 in source order (sky, mountains, snow, frost) with page content at z-index 1 above.
+   Negative z-indexes would paint them underneath the body's own background, where nothing shows. */
+main,footer{position:relative;z-index:1}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 110%, #12305a 0%, transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--abyss) 55%, #0b1d3a 100%);}
+.aurora{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;mix-blend-mode:screen}
+.aurora.a1{width:70vw;height:30vw;left:-10vw;top:6vh;background:var(--glacier);animation:drift 22s ease-in-out infinite alternate}
+.aurora.a2{width:50vw;height:22vw;right:-12vw;top:22vh;background:var(--aurora);opacity:.16;animation:drift 28s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vw,4vh) rotate(8deg) scaleX(1.2)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* the spray and skate trail draw above the page so they show wherever you click */
+#spray{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.range{position:fixed;left:0;right:0;bottom:0;width:100%;height:46vh;z-index:0;pointer-events:none}
+.range g{will-change:transform}
+.frost-edges{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--cold,.25);
+  background:var(--frost);
+  -webkit-mask:radial-gradient(140% 120% at 50% 50%, transparent 55%, #000 100%);
+          mask:radial-gradient(140% 120% at 50% 50%, transparent 55%, #000 100%);}
+
+/* page change: frost spreads from where you clicked, then thaws into the new page */
+.freeze{position:fixed;inset:0;z-index:45;pointer-events:none;visibility:hidden;
+  background:var(--frost),radial-gradient(130% 130% at var(--x,50%) var(--y,0%),rgba(232,247,255,.5),rgba(124,199,255,.26) 45%,rgba(8,20,39,.6));
+  -webkit-backdrop-filter:blur(14px) saturate(.6) brightness(1.2);backdrop-filter:blur(14px) saturate(.6) brightness(1.2);
+  clip-path:circle(0px at var(--x,50%) var(--y,0%))}
+.freeze.on{visibility:visible;clip-path:circle(150vmax at var(--x,50%) var(--y,0%));transition:clip-path .36s cubic-bezier(.5,0,.8,.3)}
+.freeze.on.out{opacity:0;transition:opacity .55s ease}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;
+  background:linear-gradient(180deg,rgba(12,30,58,.88),rgba(8,20,39,.76));
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid rgba(200,236,255,.28);box-shadow:0 10px 30px rgba(0,6,20,.35)}
+.topbar::before{content:"";position:absolute;inset:0;background:var(--frost);opacity:.16;pointer-events:none}
+.bar{position:relative;max-width:1180px;height:var(--bar);margin:0 auto;display:flex;align-items:center;gap:18px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;margin-right:auto}
+.brand img{height:34px;width:auto;filter:drop-shadow(0 0 8px rgba(124,199,255,.5))}
+.brand span{font:700 15px var(--display);letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{position:relative;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;text-decoration:none;
+  font:600 13.5px var(--body);color:var(--mist);transition:color .2s,background .2s,transform .2s}
+.nav a:hover{color:var(--snow);background:rgba(200,236,255,.08)}
+.nav a[aria-current="page"]{color:var(--snow)}
+.nav a[aria-current="page"]:not(.cta)::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:10px;
+  background:var(--icicles) 0 0/24px 10px repeat-x;transform-origin:top;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 0 4px rgba(124,199,255,.8))}
+.nav small{display:none}
+.soon{font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:rgba(124,199,255,.2);color:var(--ice);font-style:normal;margin-left:6px;vertical-align:1px}
+.nav a.cta{margin-left:10px;background:var(--snow);color:#081a33;border-radius:999px;padding:9px 16px}
+.nav a.cta:hover{background:#fff;transform:translateY(-1px)}
+.nav a.cta[aria-current="page"]{box-shadow:0 0 0 3px rgba(124,199,255,.35),0 0 24px rgba(124,199,255,.5)}
+.menu-btn{display:none}
+
+/* ---------- altimeter pill ---------- */
+.hud{position:fixed;z-index:25;right:max(14px,calc(env(safe-area-inset-right,0px) + 10px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+  display:flex;align-items:center;gap:10px;padding:8px 14px 8px 11px;border-radius:999px;font:500 12px var(--mono);color:var(--mist);
+  background:rgba(8,20,39,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.hud svg{width:16px;height:16px;color:var(--glacier)}
+.hud b{font:500 15px var(--mono);color:var(--snow);font-variant-numeric:tabular-nums}
+.hud b small{font-size:11px;color:var(--mist);margin-left:2px}
+.hud .meter{width:44px;height:3px;border-radius:3px;background:rgba(124,199,255,.18);overflow:hidden}
+.hud .meter i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--glacier);box-shadow:0 0 8px var(--glacier)}
+
+/* ---------- pages ---------- */
+main{min-height:100svh}
+.wrap{max-width:1120px;margin:0 auto;padding:calc(var(--bar) + clamp(40px,6vw,76px)) 0 56px}
+.page.enter .wrap{animation:pagein .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pagein{from{opacity:0;filter:blur(8px) brightness(1.6) saturate(.5);transform:translateY(16px)}}
+.page-head{max-width:680px;margin-bottom:44px}
+.alt{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:var(--glacier);text-transform:uppercase;letter-spacing:.14em;margin:0 0 14px}
+.alt::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font:700 clamp(30px,5vw,54px)/1.05 var(--display);letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+.page-head p:not(.alt){color:var(--mist);margin:0;max-width:60ch}
+.label{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin:0 0 14px}
+
+.next{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:80px;padding:22px 24px;border-radius:16px;text-decoration:none;
+  border:1px solid var(--line);background:linear-gradient(120deg,rgba(200,236,255,.1),rgba(124,199,255,.02));transition:border-color .25s,background .25s}
+.next span{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.next b{font:700 clamp(20px,3vw,28px)/1.1 var(--display);letter-spacing:-.01em}
+.next em{font-style:normal;display:inline-block;color:var(--glacier);transition:transform .25s}
+.next:hover{border-color:rgba(220,245,255,.6);background:linear-gradient(120deg,rgba(200,236,255,.16),rgba(124,199,255,.04))}
+.next:hover em{transform:translateX(6px)}
+
+/* icicles generated by script */
+.ice-fringe{position:absolute;top:100%;left:0;pointer-events:none;transform-origin:top;z-index:1}
+.ice-fringe svg{display:block;overflow:visible;filter:drop-shadow(0 0 6px rgba(124,199,255,.35))}
+.ice-fringe.grow{animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.drip{position:absolute;width:4px;height:6px;margin-left:-2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:radial-gradient(circle at 35% 35%,#fff,var(--ice) 45%,rgba(124,199,255,.6));
+  box-shadow:0 0 6px rgba(124,199,255,.8);animation:drip 4s cubic-bezier(.55,0,1,.45) infinite;opacity:0}
+@keyframes drip{
+  0%{transform:translateY(-2px) scale(.2);opacity:0}
+  35%{transform:translateY(0) scale(1);opacity:1}
+  55%{transform:translateY(1px) scale(1,1.15);opacity:1}
+  100%{transform:translateY(90px) scale(.8,1.3);opacity:0}}
+
+/* thaw-in reveal: content is visible at rest; entering view plays a short frozen→clear pass */
+.rv.in{animation:thaw 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes thaw{from{filter:blur(7px) brightness(1.7) saturate(.4);transform:translateY(22px) scale(.985)}}
+
+/* photos in ice frames */
+.photo{position:relative;margin:0;border-radius:16px;overflow:hidden;min-width:0;background:#0b1d3a;
+  border:1px solid rgba(200,236,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,8,24,.5);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease,border-color .3s}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.photo:hover{border-color:rgba(220,245,255,.65)}
+.photo:hover img{transform:scale(1.05)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%) -150% 0/250% 100% no-repeat,
+             linear-gradient(180deg,transparent 52%,rgba(4,10,22,.88));transition:background-position .9s ease}
+.photo:hover::after{background-position:150% 0,0 0}
+.photo figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:13.5px;font-weight:600;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.photo figcaption small{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);margin-bottom:3px}
+
+/* ---------- home / base camp ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,80px);align-items:start}
+.hero-id{container-type:inline-size;min-width:0}
+.mark{position:relative;width:clamp(120px,17vw,170px);aspect-ratio:2687/1664;margin-bottom:22px;max-width:100%}
+.mark img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 14px rgba(124,199,255,.55))}
+.mark-shine{position:absolute;inset:0;
+  -webkit-mask:url(assets/logo-word.png) center/contain no-repeat;mask:url(assets/logo-word.png) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 40%,#fff 50%,var(--glacier) 54%,transparent 62%) 0 0/300% 100%;
+  animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--mist);margin:0 0 14px}
+/* wordmark: glacier-blue letters with a hard ice "horizon", a frost crust that freezes across them,
+   and icicles / rime spikes that grow straight out of each letter's own edges (built by frostWordmark()) */
+.wordmark{position:relative;display:inline-block;margin:clamp(10px,1.4vw,16px) 0 clamp(52px,7vw,78px);
+  font:800 min(7.4vw,74px)/1 var(--display);font-size:clamp(26px,9.6cqw,86px);letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,#ffffff 0%,#effaff 30%,#bfe6ff 47%,#4d9de0 50%,#86c9fb 64%,#d9f2ff 86%,#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1px rgba(236,249,255,.7);
+  filter:drop-shadow(0 0 16px rgba(124,199,255,.45)) drop-shadow(0 3px 0 rgba(4,12,28,.45))}
+.wordmark span{display:inline-block}
+.wordmark::before,.wordmark::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;-webkit-text-stroke:0;color:transparent}
+.wordmark::before{background:var(--rime) 0 0/150px 150px,linear-gradient(180deg,transparent 58%,rgba(255,255,255,.5));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-mask:linear-gradient(90deg,#000 44%,transparent 56%) 100% 0/240% 100% no-repeat;
+          mask:linear-gradient(90deg,#000 44%,transparent 56%) 100% 0/240% 100% no-repeat;
+  animation:freezeover 1.6s cubic-bezier(.3,.6,.2,1) .1s forwards}
+@keyframes freezeover{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.wordmark::after{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:sheen 6s ease-in-out infinite 2s}
+.wm-fx{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.wm-fx svg{position:absolute;left:0;top:0;overflow:visible}
+.spk{transform-box:fill-box;transform-origin:50% 0;animation:spk 1s cubic-bezier(.2,.9,.25,1) both}
+.spk.up{transform-origin:50% 100%;animation-duration:.8s}
+@keyframes spk{from{transform:scale(.3,0);opacity:0}}
+.glint{transform-box:fill-box;transform-origin:center;opacity:0;animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,84%,100%{opacity:0;transform:scale(.2) rotate(0)}91%{opacity:1;transform:scale(1) rotate(45deg)}}
+.tagline{font:500 clamp(17px,2vw,21px)/1.5 var(--body);color:var(--ice);max-width:34ch;margin:0 0 30px;text-wrap:balance}
+.bigview{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);max-width:460px}
+.bigview strong{font:700 clamp(48px,7vw,84px)/.9 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#a9dcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigview > span{font-size:12px;color:var(--mist);text-transform:uppercase;letter-spacing:.12em;max-width:16ch;line-height:1.4}
+/* 1.5B+ : slot-machine reels spin and land, B and + drop in, then a frost flash and an ice spray off the number */
+.bigview strong.bv{position:relative;display:inline-flex;line-height:1;background:none;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+.bv .dg{display:inline-block;height:1em;overflow:hidden}
+.bv .reel,.bv .dot,.bv .u,.bv .pl{display:block;background:linear-gradient(180deg,#fff 10%,#a9dcff 95%) 0 0/100% 1em repeat-y;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.bv .reel{white-space:pre;transform:translate3d(0,0,0)}
+.bv.go .reel{transform:translate3d(0,calc(var(--to) * -1em),0);transition:transform var(--t,1.7s) cubic-bezier(.12,.72,.1,1) var(--dl,0s);
+  animation:reelblur var(--t,1.7s) ease-out var(--dl,0s) both}
+@keyframes reelblur{0%{filter:blur(0)}12%{filter:blur(3px)}65%{filter:blur(1.2px)}100%{filter:blur(0)}}
+.bv .u,.bv .pl{display:inline-block}
+.bv .u{opacity:0;transform:translateY(.45em) scale(.85)}
+.bv .pl{opacity:0;transform:scale(0) rotate(-90deg);color:transparent}
+.bv.go .u{opacity:1;transform:none;transition:opacity .45s ease 1.55s,transform .7s cubic-bezier(.16,.84,.2,1) 1.55s}
+.bv.go .pl{opacity:1;transform:none;transition:opacity .3s ease 1.85s,transform .6s cubic-bezier(.3,1.5,.5,1) 1.85s}
+.bv::after{content:"1.5B+";position:absolute;inset:0;pointer-events:none;letter-spacing:inherit;
+  background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 150% 0/250% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.bv.go::after{animation:flash 1s ease 2.05s both}
+@keyframes flash{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
+.bigview span.bv-l{transition:opacity .6s ease 1.9s,transform .6s ease 1.9s}
+.bigview.pre span.bv-l{opacity:0;transform:translateX(-8px)}
+.hint{margin:26px 0 0;font-size:11.5px;color:var(--mist);display:flex;align-items:center;gap:8px}
+.hint i{width:7px;height:7px;border-radius:50%;background:var(--glacier);box-shadow:0 0 10px var(--glacier);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* ice slab links */
+.links{display:grid;gap:30px;padding-top:8px}
+.links-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--mist);margin:0 0 -12px}
+.slab{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:15px 18px 15px 15px;border-radius:14px;text-decoration:none;color:var(--snow);cursor:pointer;
+  font:inherit;text-align:left;width:100%;
+  background:linear-gradient(135deg,rgba(200,236,255,.17),rgba(120,190,255,.05) 48%,rgba(200,236,255,.11));
+  border:1px solid rgba(200,236,255,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -14px 26px rgba(124,199,255,.07),0 12px 30px rgba(0,8,24,.5);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.slab:hover{--ty:-3px;border-color:rgba(220,245,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 34px rgba(124,199,255,.28),0 16px 34px rgba(0,8,24,.55)}
+.gloss{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.gloss::before{content:"";position:absolute;inset:0;background:var(--frost);opacity:.35;mix-blend-mode:screen}
+.gloss::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%);
+  transform:translateX(-70%);transition:transform .8s ease}
+.slab:hover .gloss::after{transform:translateX(70%)}
+.ico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:rgba(4,10,22,.55);border:1px solid var(--line)}
+.ico svg{width:22px;height:22px}
+.slab b{display:block;font:600 16px/1.25 var(--body)}
+.slab small{display:block;font-size:12.5px;color:var(--mist);margin-top:2px}
+.arr{font:500 18px var(--mono);color:var(--glacier);transition:transform .25s}
+.slab:hover .arr{transform:translate(3px,-3px)}
+.slab.primary{background:linear-gradient(135deg,rgba(150,215,255,.42),rgba(90,170,245,.22) 55%,rgba(190,235,255,.32));border-color:rgba(220,245,255,.6)}
+.slab.primary .ico{background:rgba(240,250,255,.92);color:#0a1f3d}
+.code{font-family:var(--mono);color:var(--snow);background:rgba(4,10,22,.55);border:1px dashed rgba(200,236,255,.45);padding:1px 7px;border-radius:6px;font-size:12px}
+
+.strip-head{margin-top:clamp(64px,9vw,110px)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.strip .photo{aspect-ratio:3/4}
+
+/* ---------- live counts ---------- */
+.live{margin-top:clamp(70px,10vw,120px)}
+.live-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+.live-head .label{margin:0;display:flex;align-items:center;gap:10px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 rgba(255,77,94,.6);animation:livepulse 2s ease-out infinite}
+@keyframes livepulse{70%{box-shadow:0 0 0 9px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+.live-time{margin:0;font-size:11.5px;color:var(--mist)}
+.live.stale .live-dot{background:var(--mist);animation:none}
+.lc-note{display:none;font-size:11.5px;font-weight:500;color:var(--mist)}
+.lc.approx .lc-note{display:inline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* YouTube is the headline number: full width and huge, TikTok and Instagram side by side below */
+.lc.yt{grid-column:1/-1;padding:30px 32px 28px;gap:14px;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(150,215,255,.22),transparent 55%),linear-gradient(160deg,rgba(200,236,255,.16),rgba(124,199,255,.03) 60%),var(--slab);
+  border-color:rgba(200,236,255,.35)}
+.lc.yt .odo{font-size:clamp(60px,10.5vw,136px);letter-spacing:-.03em}
+.lc.yt .lc-l{font-size:15px}
+.lc.yt .lc-plat{font-size:12px}
+.lc.yt .lc-plat svg{width:22px;height:22px}
+.lc{position:relative;display:grid;gap:10px;padding:22px 22px 20px;border-radius:18px;text-decoration:none;min-width:0;overflow:hidden;
+  background:linear-gradient(160deg,rgba(200,236,255,.14),rgba(124,199,255,.03) 60%),var(--slab);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:border-color .3s}
+.lc:hover{border-color:rgba(220,245,255,.55)}
+.lc::before{content:"";position:absolute;inset:0;background:var(--frost);opacity:.2;pointer-events:none}
+.lc-plat{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.lc-plat svg{width:18px;height:18px}
+.lc-l{font-size:13px;color:var(--ice);font-weight:600}
+/* odometer: each digit is a reel that rolls to its new value */
+.odo{display:flex;font:700 clamp(30px,3.6vw,46px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;height:1em;overflow:hidden;white-space:nowrap}
+.odo .oc{display:block;height:1em;overflow:hidden}
+.odo .or{display:block;white-space:pre;transition:transform 1.3s cubic-bezier(.16,.8,.2,1);
+  background:linear-gradient(180deg,#fff 10%,#a9dcff 95%) 0 0/100% 1em repeat-y;-webkit-background-clip:text;background-clip:text;color:transparent}
+.odo .os{display:block;color:#cfeaff}
+.lc.bump{border-color:rgba(220,245,255,.75);box-shadow:0 0 30px rgba(124,199,255,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* ---------- statement: words light up as you scroll ---------- */
+.statement{max-width:920px;margin:clamp(110px,15vw,190px) 0 0;font:700 clamp(28px,4.6vw,58px)/1.13 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.statement .w{opacity:calc(.16 + .84 * clamp(0, var(--sp,1) * var(--n,1) * 1.12 - var(--i,0), 1))}
+.statement .hi{background:linear-gradient(180deg,#fff,#8fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- film: the clip rises, flattens and fills the stage as you scroll ---------- */
+.film{position:relative;height:270vh;margin-top:clamp(40px,8vw,100px)}
+.film-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin:0 calc(50% - 50vw);display:grid;place-items:center;
+  padding-top:var(--bar);--ch:min(calc(100svh - var(--bar) - 72px),740px)}
+.film-bg{position:absolute;left:0;top:50%;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none;
+  font:800 clamp(80px,17vw,260px)/.9 var(--display);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(190,230,255,.26);
+  transform:translate3d(calc(14vw - var(--c,1) * 70vw),-50%,0)}
+.film-bg b{color:rgba(205,238,255,.06)}
+.film-glow{position:absolute;left:50%;top:50%;width:calc(var(--ch) * 1.2);height:calc(var(--ch) * 1.2);border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(124,199,255,.32),transparent);opacity:var(--a,1)}
+.film-card{position:relative;height:var(--ch);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0b1d3a;
+  border:1px solid rgba(210,240,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 50px 100px rgba(0,8,24,.65);
+  transform:perspective(1400px) translate3d(0,calc((1 - var(--a,1)) * 24vh),0) rotateX(calc((1 - var(--a,1)) * 26deg)) scale(calc(.62 + var(--a,1) * .38));
+  will-change:transform}
+.film-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 22%,transparent 70%,rgba(4,10,22,.55))}
+.film-toggle{position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(8,20,39,.5);border:1px solid rgba(220,245,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.film-toggle svg{width:16px;height:16px}
+.film-toggle .pl{display:none}
+.film-toggle[aria-pressed="true"] .pa{display:none}
+.film-toggle[aria-pressed="true"] .pl{display:block}
+.film-cap,.film-side{position:absolute;top:calc(50% + var(--bar) / 2);width:min(300px,calc(50vw - var(--ch) * 9 / 32 - 64px));
+  opacity:var(--b,1);transform:translate3d(0,calc(-50% + (1 - var(--b,1)) * 46px),0)}
+.film-cap{left:calc(50% + var(--ch) * 9 / 32 + clamp(28px,4vw,64px))}
+.film-side{right:calc(50% + var(--ch) * 9 / 32 + clamp(28px,4vw,64px));text-align:right}
+.film-cap h3{font:700 clamp(26px,3vw,40px)/1.05 var(--display);margin:0 0 12px;letter-spacing:-.01em}
+.film-cap p:not(.alt){margin:0;color:var(--mist)}
+.film-side b{display:block;font:700 clamp(54px,6vw,92px)/.9 var(--display);letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff,#8fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.film-side span{display:block;font-size:12px;color:var(--mist);text-transform:uppercase;letter-spacing:.12em;line-height:1.5}
+
+/* ---------- scroll-linked motion (values set by script while you scroll) ---------- */
+.sc-rise{opacity:var(--sp,1);translate:0 calc((1 - var(--sp,1)) * 70px);scale:calc(.96 + var(--sp,1) * .04)}
+.sc-rise.rv.in{animation:none}
+.par img{scale:1.16;translate:0 calc((var(--st,.5) - .5) * -14%)}
+.hero-grid{transform-origin:50% 0;opacity:calc(1 - var(--out,0) * .7);scale:calc(1 - var(--out,0) * .06)}
+/* section titles slide up out of a mask, word by word */
+h2.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .14em;margin:0 -.05em -.14em}
+h2.split .wd>i{display:inline-block;font-style:normal;transform:translate3d(0,112%,0)}
+h2.split.h-in .wd>i{transform:none;transition:transform 1s cubic-bezier(.16,.84,.2,1) calc(var(--k) * 80ms + 140ms)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;padding:22px 20px 20px;border-radius:16px;min-width:0;
+  background:linear-gradient(160deg,rgba(200,236,255,.12),rgba(124,199,255,.03) 60%),var(--slab);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease,border-color .3s}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx,30%) var(--my,0%),rgba(220,245,255,.16),transparent 60%)}
+.tile:hover{border-color:rgba(200,236,255,.45)}
+.tile .n{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.tile .l{display:block;font-size:13.5px;color:var(--ice);font-weight:600}
+.tile .s{display:block;font-size:12px;color:var(--mist);margin-top:4px}
+.tile.wide{grid-column:span 2;background:linear-gradient(140deg,rgba(150,215,255,.28),rgba(124,199,255,.06) 70%),var(--slab);border-color:rgba(200,236,255,.4)}
+.tile.wide .n{font-size:clamp(44px,6vw,72px)}
+.plat{display:inline-flex;align-items:center;gap:6px;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-bottom:16px}
+.plat svg{width:13px;height:13px}
+.receipts{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:56px;align-items:stretch}
+.receipts .r-text{display:flex;flex-direction:column;justify-content:flex-end;padding:4px 8px 4px 0}
+.receipts .r-text h3{font:700 clamp(22px,2.6vw,30px)/1.15 var(--display);margin:0 0 10px}
+.receipts .r-text p{margin:0;color:var(--mist);font-size:15px}
+.receipts .photo{aspect-ratio:4/5}
+
+/* ---------- about ---------- */
+.bio{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:22px;box-shadow:0 30px 60px rgba(0,8,24,.55)}
+.portrait img{object-position:50% 32%}
+.bio-text p{font-size:17px;line-height:1.7;max-width:60ch;margin:0 0 18px;color:#dbeaf8}
+.bio-text p.lead{font:500 clamp(20px,2.3vw,25px)/1.45 var(--body);color:var(--snow)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:28px 0;border-top:1px solid var(--line)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.facts div:nth-child(odd){padding-right:16px}
+.facts dt{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.facts dd{margin:4px 0 0;font-weight:600}
+.press{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:rgba(4,10,22,.45)}
+.press-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.press-top span{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.press p{font-size:14.5px;line-height:1.65;color:var(--ice);margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font:600 13px var(--body);cursor:pointer;
+  border:1px solid rgba(200,236,255,.4);background:rgba(200,236,255,.08);color:var(--snow);text-decoration:none;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn:hover{background:rgba(200,236,255,.18);border-color:rgba(220,245,255,.7)}
+.btn.solid{background:var(--snow);color:#081a33;border-color:var(--snow)}
+.btn.solid:hover{background:#fff;transform:translateY(-2px)}
+.btn.sm{padding:6px 12px;font-size:12px}
+
+/* ---------- timeline ---------- */
+.tl-wrap{position:relative}
+.tl-spine{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:rgba(160,215,255,.14)}
+.tl-spine i{position:absolute;left:0;top:0;width:100%;height:var(--fill,0%);border-radius:inherit;background:linear-gradient(180deg,#fff,var(--glacier));box-shadow:0 0 14px var(--glacier)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,4.5vw,52px)}
+.moment{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(44px,8vw,110px);outline:none}
+.moment:hover,.moment:focus-visible,.moment.open{z-index:5}
+@media (min-width:901px){ .moment + .moment{margin-top:calc(-1 * clamp(200px,27vw,330px))} }
+.moment::before{content:"";position:absolute;left:50%;top:38%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;transform:rotate(45deg);
+  background:var(--abyss);border:2px solid rgba(200,236,255,.45);transition:background .4s,box-shadow .4s,border-color .4s;z-index:1}
+.moment.lit::before{background:var(--snow);border-color:#fff;box-shadow:0 0 16px var(--glacier),0 0 4px #fff}
+.card{position:relative;grid-column:1;justify-self:end;width:100%;max-width:460px;padding:10px 10px 18px;border-radius:18px;cursor:zoom-in;transform-origin:right center;
+  background:linear-gradient(165deg,rgba(200,236,255,.14),rgba(124,199,255,.03) 60%),rgba(8,20,39,.6);
+  border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,8,24,.45);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s,background .5s}
+.moment:nth-child(even) .card{grid-column:2;justify-self:start;transform-origin:left center}
+.moment:hover .card,.moment:focus-visible .card,.moment.open .card{transform:scale(1.12);z-index:5;cursor:zoom-out;
+  border-color:rgba(220,245,255,.75);background:linear-gradient(165deg,rgba(200,236,255,.22),rgba(124,199,255,.06) 60%),rgba(8,20,39,.94);
+  box-shadow:0 34px 80px rgba(0,6,20,.75),0 0 46px rgba(124,199,255,.3)}
+.shot{position:relative;margin:0;aspect-ratio:1/1;border-radius:12px;overflow:hidden;max-width:100%;
+  background:radial-gradient(90% 80% at 30% 20%,#2a5c94,#0b1d3a 75%)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.moment:hover .shot img,.moment.open .shot img{transform:scale(1.06)}
+.ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center}
+.ph::before{content:"";position:absolute;inset:0;background:var(--frost);opacity:.45}
+.ph svg{position:absolute;width:62%;right:-14%;bottom:-18%;opacity:.16;color:var(--ice)}
+.ph b{position:relative;font:800 clamp(40px,5.4vw,64px)/1 var(--display);letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(124,199,255,.45))}
+.ph span{position:relative;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.blurb{padding:14px 8px 0}
+.blurb time{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--glacier)}
+.blurb h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em;margin:6px 0 6px}
+.blurb p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mist);transition:color .4s}
+.blurb .pnote{display:block;margin-top:8px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(147,171,200,.8)}
+.moment:hover .blurb p,.moment.open .blurb p{color:var(--ice)}
+
+/* ---------- videos ---------- */
+.clips{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.clips a{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.1fr) 76px;align-items:center;gap:18px;padding:18px 4px;text-decoration:none;border-bottom:1px solid var(--line);transition:background .25s}
+.clips a:hover{background:linear-gradient(90deg,rgba(124,199,255,.09),transparent)}
+.rank{font:500 13px var(--mono);color:var(--mist)}
+.ttl{font-weight:600;font-size:16px;line-height:1.35}
+.ttl small{display:block;font:400 11.5px var(--mono);color:var(--mist);margin-top:3px;letter-spacing:.06em}
+.core{position:relative;height:14px;border-radius:999px;background:rgba(124,199,255,.08);overflow:hidden}
+.core i{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:inherit;transform-origin:left;
+  background:
+    radial-gradient(circle at 18% 50%,rgba(255,255,255,.7) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 46% 30%,rgba(255,255,255,.6) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 73% 65%,rgba(255,255,255,.6) 0 1.3px,transparent 2px),
+    linear-gradient(180deg,#e9f8ff,#86cfff 55%,#4aa6ea);
+  box-shadow:0 0 14px rgba(124,199,255,.55)}
+.in .core i{animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes fill{from{transform:scaleX(0)}}
+.vw{font:700 17px var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.clips-sum{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:13px;color:var(--mist)}
+.clips-sum b{color:var(--snow)}
+
+/* ---------- partners ---------- */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-bottom:56px}
+.why div{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.why svg{width:22px;height:22px;margin-top:3px;color:var(--glacier)}
+.why h3{font:600 17px/1.35 var(--body);margin:0 0 6px}
+.why p{margin:0;color:var(--mist);font-size:15px}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 56px;padding:0;list-style:none}
+.formats li{padding:9px 16px;border-radius:999px;border:1px solid rgba(200,236,255,.28);background:rgba(200,236,255,.06);font-size:14px;font-weight:500}
+/* partner plates: light ice so every logo reads in its own colors */
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:46px}
+.partner{display:grid;gap:24px;min-width:0;align-content:start}
+.plate{position:relative;display:grid;place-items:center;height:132px;padding:18px 22px;border-radius:16px;color:#0a1f3d;text-decoration:none;
+  background:linear-gradient(160deg,#f6fcff 0%,#dcf0fc 60%,#c4e4f8 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -12px 24px rgba(90,160,220,.18),0 16px 34px rgba(0,8,24,.5);
+  transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease,box-shadow .3s}
+.plate::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--frost);opacity:.5;mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg);pointer-events:none}
+.plate:hover{box-shadow:inset 0 2px 0 #fff,0 0 34px rgba(124,199,255,.35),0 18px 36px rgba(0,8,24,.55)}
+.plate img{position:relative;max-height:84px;width:auto;max-width:100%}
+.wm-tb{position:relative;font:800 clamp(30px,3.4vw,40px)/1 var(--display);letter-spacing:-.01em;transform:skewX(-10deg);display:inline-block}
+.wm-tb em{font-style:normal;color:#2a7fd0}
+.wm-ad{position:relative;text-align:center;font:300 clamp(17px,1.8vw,21px)/1.15 var(--body);letter-spacing:.34em;text-transform:uppercase;margin-right:-.34em}
+.wm-ad b{display:block;font:800 clamp(24px,2.6vw,30px)/1.05 var(--display);letter-spacing:.06em;margin-top:4px}
+.partner-cap{font-size:13.5px;color:var(--mist);line-height:1.5}
+.partner-cap b{color:var(--snow);font-weight:600;display:block}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:46px}
+.gallery .photo{aspect-ratio:4/5}
+.coupon{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:20px 22px;border-radius:16px;border:1px solid rgba(200,236,255,.4);
+  background:linear-gradient(120deg,rgba(150,215,255,.2),rgba(124,199,255,.04) 70%)}
+.coupon p{margin:0;flex:1 1 220px;min-width:0;color:var(--ice);font-weight:500}
+.coupon code{font:500 clamp(16px,2vw,20px) var(--mono);letter-spacing:.08em;padding:10px 16px;border-radius:10px;border:1.5px dashed rgba(220,245,255,.6);background:rgba(4,10,22,.5);user-select:all}
+
+/* ---------- merch ---------- */
+.merch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.peek{aspect-ratio:4/5}
+.peek img{object-position:50% 38%}
+.peek .tag{position:absolute;top:14px;left:14px;z-index:2;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--snow);color:#081a33}
+.drop h3{font:700 clamp(22px,2.6vw,30px)/1.15 var(--display);margin:0 0 10px}
+.drop > p{margin:0;color:var(--mist);max-width:52ch}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 28px;padding:0;list-style:none}
+.slot{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;min-width:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;
+  border:1.5px dashed rgba(200,236,255,.35);background:linear-gradient(160deg,rgba(200,236,255,.08),rgba(124,199,255,.02));color:var(--mist)}
+.slot::before{content:"";position:absolute;inset:0;background:url(assets/logo-trail.png) center 40%/62% auto no-repeat;opacity:.07}
+.slot::after{content:"";position:absolute;inset:0;background:var(--frost);opacity:.22;pointer-events:none}
+.slot svg{position:relative;width:30px;height:30px;color:var(--ice);opacity:.7}
+.slot b{position:relative;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.slot span{position:relative;font-size:12.5px}
+.in .slot svg{animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* a filled product card, for when merch drops (see the comment in the Merch page) */
+.slot.product{display:block;padding:0;border-style:solid;text-decoration:none;color:var(--snow);text-align:left}
+.slot.product::before{display:none}
+.slot.product img{width:100%;height:78%;object-fit:cover;display:block}
+.slot.product .p-name{display:block;padding:10px 12px 0;font-weight:600;font-size:14px}
+.slot.product .p-price{display:block;padding:0 12px;font:500 12px var(--mono);color:var(--glacier)}
+.drop-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ---------- contact / summit ---------- */
+.summit-card{position:relative;border-radius:26px;padding:clamp(28px,5vw,64px);overflow:hidden;
+  background:radial-gradient(80% 120% at 100% 0%,rgba(124,199,255,.32),transparent 60%),linear-gradient(160deg,rgba(200,236,255,.12),rgba(8,20,39,.6));
+  border:1px solid rgba(200,236,255,.4);box-shadow:0 40px 80px rgba(0,6,20,.6)}
+.summit-card::before{content:"";position:absolute;inset:0;background:var(--frost);opacity:.25;pointer-events:none}
+.flag{position:absolute;right:clamp(18px,5vw,60px);top:clamp(18px,4vw,44px);width:clamp(70px,10vw,110px);height:auto;overflow:visible}
+.flag .cloth{transform-origin:6px 8px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.94)}}
+.flag .pole{transform-origin:bottom;transform-box:fill-box}
+.reached .flag .pole{animation:plant .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes plant{from{transform:translateY(-40px);opacity:0}}
+.summit-card h2{font-size:clamp(36px,7vw,84px);max-width:11ch;position:relative}
+.summit-card .lede{position:relative;font-size:18px;color:var(--ice);max-width:52ch;margin:0 0 30px}
+.email{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:30px}
+.email span{font:700 clamp(20px,3.6vw,36px)/1.2 var(--display);letter-spacing:-.01em;user-select:all;overflow-wrap:anywhere;min-width:0}
+.ask{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ask li{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mist)}
+.ask b{display:block;color:var(--snow);font-weight:600;margin-bottom:2px}
+
+footer{max-width:1120px;margin:0 auto;padding-block:30px calc(90px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;font-size:12.5px;color:var(--mist)}
+footer p{margin:0;max-width:72ch}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);transform:translate(-50%,20px);opacity:0;z-index:50;
+  background:var(--snow);color:#081a33;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .menu-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;cursor:pointer;color:var(--snow);
+    border:1px solid rgba(200,236,255,.3);background:rgba(200,236,255,.08)}
+  .menu-btn svg{width:22px;height:22px}
+  .menu-btn .x{display:none}
+  .topbar.open .menu-btn .x{display:block}
+  .topbar.open .menu-btn .m{display:none}
+  .nav{position:fixed;top:var(--bar);left:0;right:0;display:grid;gap:0;max-height:calc(100svh - var(--bar));overflow:auto;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));
+    background:#071327;border-bottom:1px solid rgba(200,236,255,.25);box-shadow:0 30px 60px rgba(0,6,20,.6);
+    transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
+  .topbar.open .nav{transform:none;opacity:1;visibility:visible}
+  .nav a{justify-content:space-between;padding:15px 6px;font-size:17px;border-radius:0;border-bottom:1px solid var(--line)}
+  .nav a:hover{background:none}
+  .nav small{display:block;font:500 11px var(--mono);letter-spacing:.08em;color:var(--mist);font-weight:500}
+  .nav a[aria-current="page"]:not(.cta)::after{left:6px;right:auto;width:72px}
+  .nav a.cta{margin:16px 0 0;justify-content:center;border-radius:999px;border-bottom:0;padding:14px 16px}
+  .nav a.cta small{display:none}
+}
+@media (max-width:900px){
+  .hero-grid,.bio,.merch{grid-template-columns:minmax(0,1fr)}
+  .live-grid{gap:10px}
+  .lc{padding:16px;gap:8px}
+  .lc .odo{font-size:clamp(22px,6.4vw,36px)}
+  .lc-l{font-size:12px}
+  .lc.yt{padding:22px 20px 20px}
+  .lc.yt .odo{font-size:clamp(40px,12.5vw,84px)}
+  .lc.yt .lc-l{font-size:13.5px}
+  .film{height:230vh}
+  .film-stage{--ch:min(54svh,122vw);grid-template-rows:auto auto;align-content:center;gap:clamp(20px,4svh,36px);place-items:start center}
+  .film-side{display:none}
+  .film-cap{position:relative;left:auto;top:auto;width:min(420px,calc(100vw - 32px));text-align:center;transform:translate3d(0,calc((1 - var(--b,1)) * 30px),0)}
+  .film-cap h3{font-size:clamp(24px,7vw,32px);margin-bottom:8px}
+  .film-cap .alt{justify-content:center}
+  .film-cap p:not(.alt){font-size:15px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .receipts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .receipts .r-text{grid-column:1/-1;padding:0}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .ask{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portrait,.peek{max-width:460px}
+  .clips a{grid-template-columns:32px minmax(0,1fr) 64px;gap:4px 14px}
+  .clips .core{grid-column:2/4;grid-row:2}
+  .partners{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery .photo:last-child{grid-column:1/-1;aspect-ratio:4/3}
+  .plate{height:116px}
+  .tl-spine{left:9px}
+  .moment{grid-template-columns:minmax(0,1fr);padding-left:38px}
+  .moment::before{left:10px;top:34px}
+  .card,.moment:nth-child(even) .card{grid-column:1;justify-self:start;transform-origin:left top;max-width:520px}
+  .moment:hover .card,.moment:focus-visible .card,.moment.open .card{transform:scale(1.04)}
+}
+@media (max-width:520px){
+  .brand span{font-size:14px}
+  .tile{padding:18px 16px}
+  .tile .n{font-size:26px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div:nth-child(odd){padding-right:0}
+  .ask{grid-template-columns:minmax(0,1fr)}
+  .flag{width:60px}
+  .summit-card h2{padding-right:56px}
+  .strip{gap:10px}
+  .photo figcaption{left:10px;right:10px;bottom:9px;font-size:12.5px}
+  .slots{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .drip{display:none}
+  .wordmark::before{-webkit-mask:none;mask:none}
+  .film{height:auto}
+  .film-stage{position:relative;height:auto;padding:40px 0}
+}
+</style>
+
+<!-- shared gradient for icicles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="icefill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4fbff" stop-opacity=".98"/>
+      <stop offset=".45" stop-color="#bfe6ff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#5fb4f2" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div></div>
+<svg class="range" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="rk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3f6c"/><stop offset="1" stop-color="#0a1a33"/></linearGradient>
+    <linearGradient id="rk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132c50"/><stop offset="1" stop-color="#081427"/></linearGradient>
+  </defs>
+  <g id="r1">
+    <polygon fill="url(#rk1)" points="0,400 0,262 120,214 220,240 330,172 420,200 520,124 600,160 690,84 760,98 820,38 880,96 960,88 1060,168 1160,138 1260,208 1360,178 1440,226 1440,400"/>
+    <polyline fill="none" stroke="rgba(170,225,255,.45)" stroke-width="1.2" points="520,124 600,160 690,84 760,98 820,38 880,96 960,88"/>
+    <polygon fill="#dff3ff" opacity=".85" points="760,98 820,38 880,96 858,92 842,104 822,84 802,106 786,96"/>
+    <polygon fill="#cde9ff" opacity=".55" points="690,84 720,90 704,100 688,94"/>
+  </g>
+  <g id="r2"><polygon fill="url(#rk2)" points="0,400 0,300 160,252 300,290 430,232 560,282 700,222 840,272 980,232 1120,292 1260,250 1440,302 1440,400"/></g>
+  <g id="r3"><polygon fill="#060f1f" points="0,400 0,342 200,322 380,352 560,316 760,356 940,326 1140,356 1300,330 1440,346 1440,400"/></g>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="frost-edges" aria-hidden="true"></div>
+<div class="freeze" id="freeze" aria-hidden="true"></div>
+<canvas id="spray" aria-hidden="true"></canvas>
+
+<header class="topbar" id="topbar">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="evtheskater, home"><img src="assets/logo-word.png" alt=""><span>evtheskater</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home"><span>Home</span><small>Base Camp · 5,364 m</small></a>
+      <a href="#stats"><span>Stats</span><small>Camp I · 6,065 m</small></a>
+      <a href="#about"><span>About</span><small>Camp II · 6,400 m</small></a>
+      <a href="#timeline"><span>Timeline</span><small>Camp III · 7,200 m</small></a>
+      <a href="#videos"><span>Videos</span><small>Camp IV · 7,950 m</small></a>
+      <a href="#partners"><span>Partners</span><small>The Balcony · 8,400 m</small></a>
+      <a href="#merch"><span>Merch<i class="soon">Soon</i></span><small>Hillary Step · 8,790 m</small></a>
+      <a href="#contact" class="cta"><span>Work with me</span><small>Summit · 8,849 m</small></a>
+    </nav>
+    <button class="menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hud" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6.5-11 3.5 5 2-3 6 9z"/></svg>
+  <b><span id="altv">5,364</span><small>m</small></b><span id="altc">Base Camp</span>
+  <span class="meter" aria-hidden="true"><i></i></span>
+</div>
+
+<main id="main">
+
+  <!-- ================= HOME · BASE CAMP ================= -->
+  <section class="page" id="p-home" data-route="home" data-label="Home" data-alt="5364" data-name="Base Camp">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-id">
+          <div class="mark"><img src="assets/logo-word.png" alt="evtheskater logo: Mount Everest with a pair of ice skates"><span class="mark-shine" aria-hidden="true"></span></div>
+          <p class="kicker mono">Everest · Freestyle ice skater · New York City</p>
+          <h1 class="wordmark" id="wordmark" tabindex="-1" data-text="EVTHESKATER" aria-label="evtheskater"><span>E</span><span>V</span><span>T</span><span>H</span><span>E</span><span>S</span><span>K</span><span>A</span><span>T</span><span>E</span><span>R</span></h1>
+          <p class="tagline">The best skating videos on the internet, from the coldest corner of New York.</p>
+          <div class="bigview">
+            <strong id="bigv" aria-label="1.5 billion plus" title="Spin it again">1.5B+</strong>
+            <span class="bv-l">views across YouTube, TikTok &amp; Instagram</span>
+          </div>
+          <p class="hint mono"><i></i>Click or tap anywhere to throw an ice spray</p>
+        </div>
+
+        <div class="links">
+          <p class="links-label mono">Find me on</p>
+          <a class="slab tilt" href="https://www.youtube.com/@evtheskater" target="_blank" rel="noopener">
+            <span class="gloss"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b3b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></span>
+            <span><b>YouTube</b><small>547K subscribers · 769.7M views</small></span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="slab tilt" href="https://www.tiktok.com/@evtheskater" target="_blank" rel="noopener">
+            <span class="gloss"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#25f4ee" transform="translate(-.8 -.6)"/><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#fe2c55" transform="translate(.8 .6)"/><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.4 2 4 4.5 4.3" stroke="#fff"/></svg></span>
+            <span><b>TikTok</b><small>113.2K followers · 10.8M likes</small></span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="slab tilt" href="https://www.instagram.com/evtheskater/" target="_blank" rel="noopener">
+            <span class="gloss"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#igg)" stroke-width="2"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>
+            <span><b>Instagram</b><small>66.1K followers · 545 posts</small></span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="slab primary tilt" href="#contact">
+            <span class="gloss"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 5 2-3 6 9z"/><path d="M9.5 9V3.5l4 1.5-4 1.5"/></svg></span>
+            <span><b>Work with me</b><small>Brand deals &amp; sponsorships</small></span>
+            <span class="arr">→</span>
+          </a>
+          <button class="slab tilt" type="button" data-copy="EVTHESKATER10" data-msg="Code EVTHESKATER10 copied">
+            <span class="gloss"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#cdeeff" stroke-width="1.8" stroke-linecap="round"><path d="M4 15c3 0 4-1 6-1h7.5a2.5 2.5 0 0 1 0 5H5a1 1 0 0 1-1-1z"/><path d="M4 21h16M7 21v-2M17 21v-2M10 14V6h4"/></svg></span>
+            <span><b>10% off T-Blade</b><small>Tap to copy code <span class="code">EVTHESKATER10</span></small></span>
+            <span class="arr">⧉</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live counts. The page reads counts.json (same folder) on load and every minute after.
+           Format: {"updated":"2026-12-02T16:00:00Z","youtube":547123,"tiktok":113245,"instagram":66104}
+           Whatever job updates the counts only has to rewrite that one file. The numbers in the
+           markup below are the fallback shown before the file loads. -->
+      <section class="live" id="live" aria-labelledby="live-h">
+        <div class="live-head">
+          <p class="label mono" id="live-h"><i class="live-dot" aria-hidden="true"></i>Live counts</p>
+          <p class="live-time mono" id="live-time"></p>
+        </div>
+        <div class="live-grid">
+          <a class="lc yt" href="https://www.youtube.com/@evtheskater" target="_blank" rel="noopener">
+            <span class="lc-plat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b3b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</span>
+            <span class="odo" data-k="youtube">547K</span>
+            <span class="lc-l">subscribers<small class="lc-note"> · YouTube's rounded count</small></span>
+          </a>
+          <a class="lc" href="https://www.tiktok.com/@evtheskater" target="_blank" rel="noopener">
+            <span class="lc-plat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#25f4ee" transform="translate(-.8 -.6)"/><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" stroke="#fe2c55" transform="translate(.8 .6)"/><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.4 2 4 4.5 4.3" stroke="#fff"/></svg>TikTok</span>
+            <span class="odo" data-k="tiktok">113.2K</span>
+            <span class="lc-l">followers</span>
+          </a>
+          <a class="lc" href="https://www.instagram.com/evtheskater/" target="_blank" rel="noopener">
+            <span class="lc-plat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#igg)" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>Instagram</span>
+            <span class="odo" data-k="instagram">66.1K</span>
+            <span class="lc-l">followers</span>
+          </a>
+        </div>
+      </section>
+
+      <p class="statement" id="statement">From hockey kid to <b>1.5 billion views.</b> A Silver Play Button, 100K on TikTok, and an Olympic champion on the ice.</p>
+
+      <section class="film" id="film" aria-label="Skating on the frozen lake in Central Park">
+        <div class="film-stage">
+          <div class="film-bg" aria-hidden="true">FROZEN <b>SOLID</b></div>
+          <div class="film-glow" aria-hidden="true"></div>
+          <div class="film-side" aria-hidden="true"><b>86M</b><span>views on the frozen-lake<br>ASMR Short</span></div>
+          <div class="film-card">
+            <video id="filmvid" muted playsinline loop preload="metadata" poster="assets/video/lake-poster.jpg" aria-label="Everest skating across a frozen lake in Central Park with the Midtown skyline behind him">
+              <source src="assets/video/lake.mp4" type="video/mp4">
+            </video>
+            <button class="film-toggle" id="filmbtn" type="button" aria-pressed="false" aria-label="Pause video">
+              <svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+          </div>
+          <div class="film-cap">
+            <p class="alt mono">Central Park · Feb 5, 2026</p>
+            <h3>Frozen solid.</h3>
+            <p>One week after the frozen-lake ASMR Short dropped, back out on the ice with Midtown behind me.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="label strip-head">Lately on the ice</p>
+      <div class="strip">
+        <figure class="photo tilt rv"><img src="assets/photos/home-night-skyline.jpg" alt="Everest on the ice at night with arms spread, the Manhattan skyline lit up behind" loading="lazy" style="object-position:50% 60%"><figcaption><small>Dec 2025</small>Night skate under the skyline</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.06s"><img src="assets/photos/home-wollman-friends.jpg" alt="Everest taking a selfie on the ice at Wollman Rink with a friend throwing a peace sign behind him" loading="lazy" style="object-position:50% 45%"><figcaption><small>Nov 2026</small>Public session, Central Park</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.12s"><img src="assets/photos/home-indoor-session.jpg" alt="Everest standing on an indoor rink in red gloves, with American flags hanging from the roof" loading="lazy" style="object-position:50% 40%"><figcaption><small>Apr 2026</small>Indoor ice, spring session</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.18s"><img src="assets/photos/home-skate-circle.jpg" alt="Overhead shot of a circle of skaters' boots and blades on white ice" loading="lazy"><figcaption><small>Sep 2026</small>Skate circle</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS · CAMP I ================= -->
+  <section class="page" id="p-stats" data-route="stats" data-label="Stats" data-alt="6065" data-name="Camp I" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">Camp I · 6,065 m</p>
+        <h2 tabindex="-1">The numbers</h2>
+        <p>Public counts from each platform's profile page on November 30, 2026.</p>
+      </header>
+      <div class="stats">
+        <div class="tile wide rv tilt">
+          <span class="plat">All platforms</span>
+          <span class="n" data-to="1.5" data-dec="1" data-suffix="B+">1.5B+</span>
+          <span class="l">Total views</span><span class="s">YouTube, TikTok and Instagram combined</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.06s">
+          <span class="plat"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b3b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</span>
+          <span class="n" data-to="547" data-suffix="K">547K</span>
+          <span class="l">Subscribers</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.12s">
+          <span class="plat">All platforms</span>
+          <span class="n" data-to="726" data-suffix="K+">726K+</span>
+          <span class="l">Followers</span><span class="s">547K + 113.2K + 66.1K</span>
+        </div>
+        <div class="tile rv tilt">
+          <span class="plat"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff3b3b"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</span>
+          <span class="n" data-to="769.7" data-dec="1" data-suffix="M">769.7M</span>
+          <span class="l">Lifetime views</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.06s">
+          <span class="plat">TikTok</span>
+          <span class="n" data-to="113.2" data-dec="1" data-suffix="K">113.2K</span>
+          <span class="l">Followers</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.12s">
+          <span class="plat">TikTok</span>
+          <span class="n" data-to="10.8" data-dec="1" data-suffix="M">10.8M</span>
+          <span class="l">Likes</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.18s">
+          <span class="plat">Instagram</span>
+          <span class="n" data-to="66.1" data-dec="1" data-suffix="K">66.1K</span>
+          <span class="l">Followers</span>
+        </div>
+        <div class="tile rv tilt">
+          <span class="plat">YouTube</span>
+          <span class="n" data-to="1.5" data-dec="1" data-suffix="M">1.5M</span>
+          <span class="l">Avg. views per video</span><span class="s">769.7M lifetime ÷ 511 videos</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.06s">
+          <span class="plat">YouTube</span>
+          <span class="n" data-to="138" data-suffix="M">138M</span>
+          <span class="l">Views on the top Short</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.12s">
+          <span class="plat">YouTube</span>
+          <span class="n" data-to="511">511</span>
+          <span class="l">Videos published</span>
+        </div>
+        <div class="tile rv tilt" style="--d:.18s">
+          <span class="plat">Since</span>
+          <span class="n">Sep '23</span>
+          <span class="l">Channel launched</span><span class="s">September 28, 2023</span>
+        </div>
+      </div>
+
+      <div class="receipts">
+        <div class="r-text rv">
+          <p class="label">Receipts</p>
+          <h3>Milestones you can hold</h3>
+          <p>The Silver Play Button came with 100,000 YouTube subscribers. TikTok crossed 100K followers in November 2026.</p>
+        </div>
+        <figure class="photo tilt rv" style="--d:.06s"><img src="assets/photos/tl-2024-play-button.jpg" alt="YouTube Silver Play Button plaque for passing 100,000 subscribers" loading="lazy"><figcaption><small>YouTube · Nov 2024</small>Silver Play Button</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.12s"><img src="assets/photos/tl-2026-tiktok-100k.jpg" alt="A laptop showing a live follower counter for @evtheskater at 101,537 TikTok followers" loading="lazy" style="object-position:50% 40%"><figcaption><small>TikTok · Nov 4, 2026</small>101,537 followers</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT · CAMP II ================= -->
+  <section class="page" id="p-about" data-route="about" data-label="About" data-alt="6400" data-name="Camp II" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">Camp II · 6,400 m</p>
+        <h2 tabindex="-1">Meet Everest</h2>
+      </header>
+      <div class="bio">
+        <figure class="photo portrait tilt rv"><img src="assets/photos/about-portrait.jpg" alt="Everest in a white jacket standing on the rink at American Dream" loading="lazy"><figcaption><small>American Dream · Sep 2026</small>evtheskater</figcaption></figure>
+        <div class="bio-text rv" style="--d:.12s">
+          <p class="lead">I'm Everest, a freestyle ice skater from New York City, and I make skating videos for people who've never laced up as much as for people who never get off the ice.</p>
+          <p>I started @evtheskater in September 2023. The videos that took off are the ones that show what skating actually feels like: ice sprays ranked from level 1 to 100, every type of stop (even on a water rink), the skaters you meet at every public session, and the sound of blades on the frozen lake in Central Park.</p>
+          <p>Three years in, the channel has passed half a million subscribers and 1.5 billion views across YouTube, TikTok and Instagram. Along the way I've skated with Olympic gold medalist Danny O'Shea and worked with Bladetech Hockey, T-Blade and American Dream. The goal hasn't changed: make this the most subscribed-to skating channel in the world.</p>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>New York City</dd></div>
+            <div><dt>Discipline</dt><dd>Freestyle ice skating</dd></div>
+            <div><dt>Known for</dt><dd>Sprays, stops, skater humor, outdoor-ice ASMR</dd></div>
+            <div><dt>Mission</dt><dd>The most subscribed-to skating channel</dd></div>
+            <div><dt>Partners</dt><dd>Bladetech Hockey, T-Blade, American Dream</dd></div>
+            <div><dt>Collabs</dt><dd>Danny O'Shea, Olympic gold medalist</dd></div>
+          </dl>
+          <div class="press">
+            <div class="press-top"><span>Press bio · for brands &amp; media</span><button class="btn sm" type="button" data-copy-from="pressbio" data-msg="Press bio copied">Copy</button></div>
+            <p id="pressbio">Everest (@evtheskater) is a New York City freestyle ice skater and creator. Since launching in September 2023, @evtheskater has grown to 547K YouTube subscribers and more than 1.5 billion views across YouTube, TikTok and Instagram, with Shorts like “Types Of Stops On A WATER Rink!” (138M views) and “Ice Spray Level 1-100” (127M views). Brand partners include Bladetech Hockey, T-Blade and American Dream, and collaborations include Olympic gold medalist Danny O'Shea. Business inquiries: business@evtheskater.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE · CAMP III =================
+       Each moment is one <li class="moment">. To swap a photo, change the <img src>. For a moment with no
+       photo yet, the <div class="ph"> shows a big ice stat instead; replace it with an <img> when you have one. -->
+  <section class="page" id="p-timeline" data-route="timeline" data-label="Timeline" data-alt="7200" data-name="Camp III" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">Camp III · 7,200 m</p>
+        <h2 tabindex="-1">The climb</h2>
+        <p>From hockey kid to 1.5 billion views. Hover over a moment, or tap it, to see it up close.</p>
+      </header>
+      <div class="tl-wrap" id="tlwrap">
+        <div class="tl-spine" aria-hidden="true"><i></i></div>
+        <ol class="tl">
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2022-hockey.jpg" alt="Young Everest in Bauer hockey gear with wet, messy hair" loading="lazy" style="object-position:50% 40%"></figure>
+              <div class="blurb"><time datetime="2022-12">Dec 2022</time><h3>Hockey kid first</h3><p>Before @evtheskater, there was hockey gear and helmet hair.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2023-wollman.jpg" alt="Everest on a Central Park rink in autumn with Midtown towers behind him" loading="lazy" style="object-position:50% 45%"></figure>
+              <div class="blurb"><time datetime="2023-09-28">Sep 28, 2023</time><h3>Dropping in</h3><p>The @evtheskater channel goes live with one goal: make the best skating videos on the internet.</p><small class="pnote">Photo: Central Park, Nov 2023</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>138M</b><span>views</span></div></figure>
+              <div class="blurb"><time datetime="2024-10-06">Oct 6, 2024</time><h3>The breakout</h3><p>“Types Of Stops On A WATER Rink!” takes off and climbs to 138M views. It's still the channel's biggest Short.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>32M</b><span>views</span></div></figure>
+              <div class="blurb"><time datetime="2024-10-19">Oct 19, 2024</time><h3>Sprays, ranked</h3><p>“Levels Of Sprays!” passes 32M views, and ranking ice sprays by level becomes a signature format.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2024-fireworks.jpg" alt="Everest standing on Wollman Rink at night as fireworks burst over the trees" loading="lazy" style="object-position:50% 45%"></figure>
+              <div class="blurb"><time datetime="2024-11-01">Nov 1–2, 2024</time><h3>Two hits in two days</h3><p>“Ice Spray Level 1-100” (127M views) and “Types Of Skaters Entering The Ice” (64M views) go up a day apart.</p><small class="pnote">Photo: Wollman Rink, Nov 1, 2024</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2024-play-button.jpg" alt="YouTube Silver Play Button plaque for passing 100,000 subscribers" loading="lazy" style="object-position:50% 50%"></figure>
+              <div class="blurb"><time datetime="2024-11">Fall 2024</time><h3>The Silver Play Button</h3><p>YouTube's award for passing 100,000 subscribers arrives.</p><small class="pnote">Photo: Nov 12, 2024</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2025-croc-skates.jpg" alt="A pair of white Crocs mounted on speed-skating blades" loading="lazy"></figure>
+              <div class="blurb"><time datetime="2025-01">Jan 2025</time><h3>Croc skates</h3><p>Real Crocs on speed-skating blades, made for a long-form video on the channel.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>86M</b><span>views</span></div></figure>
+              <div class="blurb"><time datetime="2026-01-29">Jan 29, 2026</time><h3>Central Park freezes over</h3><p>The sound of blades on Central Park's frozen lake turns into an 86M-view ASMR Short.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>24M</b><span>views</span></div></figure>
+              <div class="blurb"><time datetime="2026-09-03">Sep 3, 2026</time><h3>How deadly are skates?</h3><p>A blade-sharpness experiment pulls in 24M views in under three months.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2026-american-dream.jpg" alt="A group of skaters posing together on the rink at American Dream" loading="lazy" style="object-position:50% 50%"></figure>
+              <div class="blurb"><time datetime="2026-09">Fall 2026</time><h3>American Dream</h3><p>Sessions and shoots on the rink at American Dream, one of the brands I've worked with.</p><small class="pnote">Photo: American Dream, Nov 2026</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2026-tiktok-100k.jpg" alt="A laptop showing a live follower counter for @evtheskater at 101,537 TikTok followers" loading="lazy" style="object-position:50% 38%"></figure>
+              <div class="blurb"><time datetime="2026-11-04">Nov 4, 2026</time><h3>100K on TikTok</h3><p>The live counter ticks past 100,000 TikTok followers.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2026-danny-oshea.jpg" alt="Everest holding Danny O'Shea's Olympic gold medal while Danny points at it" loading="lazy" style="object-position:50% 41%"></figure>
+              <div class="blurb"><time datetime="2026-11-29">Nov 29, 2026</time><h3>Skating with an Olympic champion</h3><p>A collab with Danny O'Shea, who won Olympic gold with Team USA in the figure skating team event at Milan Cortina 2026.</p></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>1.5B+</b><span>views and climbing</span></div></figure>
+              <div class="blurb"><time datetime="2026-11-30">Nov 30, 2026</time><h3>Half a million and climbing</h3><p>547K YouTube subscribers, 726K+ followers across platforms, and more than 1.5 billion views.</p></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIDEOS · CAMP IV ================= -->
+  <section class="page" id="p-videos" data-route="videos" data-label="Videos" data-alt="7950" data-name="Camp IV" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">Camp IV · 7,950 m</p>
+        <h2 tabindex="-1">Biggest runs</h2>
+        <p>The most-viewed YouTube Shorts, with bars drawn to scale against the top clip.</p>
+      </header>
+      <ol class="clips rv" id="clips">
+        <li><a href="https://www.youtube.com/shorts/z-SmT2cpxxk" target="_blank" rel="noopener"><span class="rank">01</span><span class="ttl">Types Of Stops On A WATER Rink!<small>YouTube Short</small></span><span class="core"><i style="--w:100%"></i></span><span class="vw">138M</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/ew0KR4oSKYQ" target="_blank" rel="noopener"><span class="rank">02</span><span class="ttl">Ice Spray Level 1-100<small>YouTube Short</small></span><span class="core"><i style="--w:92.0%;--d:.08s"></i></span><span class="vw">127M</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/SiPChiI4qQA" target="_blank" rel="noopener"><span class="rank">03</span><span class="ttl">ASMR Frozen Lake Central Park<small>YouTube Short</small></span><span class="core"><i style="--w:62.3%;--d:.16s"></i></span><span class="vw">86M</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/094YLnlUPTo" target="_blank" rel="noopener"><span class="rank">04</span><span class="ttl">Types Of Skaters Entering The Ice<small>YouTube Short</small></span><span class="core"><i style="--w:46.4%;--d:.24s"></i></span><span class="vw">64M</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/Ae4LwNCeV08" target="_blank" rel="noopener"><span class="rank">05</span><span class="ttl">Levels Of Sprays!<small>YouTube Short</small></span><span class="core"><i style="--w:23.2%;--d:.32s"></i></span><span class="vw">32M</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/ekAZp7Jdbc4" target="_blank" rel="noopener"><span class="rank">06</span><span class="ttl">How DEADLY Are Ice Skates?<small>YouTube Short</small></span><span class="core"><i style="--w:17.4%;--d:.4s"></i></span><span class="vw">24M</span></a></li>
+      </ol>
+      <div class="clips-sum mono">
+        <span>Top 6 combined: <b>471M views</b></span>
+        <span>Shorts over 60M views: <b>4</b></span>
+        <span>Views rounded as shown on YouTube</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTNERS · THE BALCONY ================= -->
+  <section class="page" id="p-partners" data-route="partners" data-label="Partners" data-alt="8400" data-name="The Balcony" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">The Balcony · 8,400 m</p>
+        <h2 tabindex="-1">Skate with ev</h2>
+        <p>For brands in skating, hockey, winter sports, outerwear, and anything that belongs on the ice.</p>
+      </header>
+      <div class="why">
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><span><h3>One shoot, three platforms</h3><p>Every video runs on YouTube Shorts, TikTok and Instagram Reels, reaching 726K+ followers in one go.</p></span></div>
+        <div class="rv" style="--d:.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg><span><h3>Formats with a track record</h3><p>“Levels” and “Types of” videos have each passed 100M views. Your product can be the next level.</p></span></div>
+        <div class="rv" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c3 0 4-1 6-1h7.5a2.5 2.5 0 0 1 0 5H5a1 1 0 0 1-1-1z"/><path d="M4 21h16M10 14V6h4"/></svg><span><h3>Gear that gets used on camera</h3><p>Blades, skates and apparel get tested on real ice, the way Bladetech Hockey and T-Blade products have been.</p></span></div>
+        <div class="rv" style="--d:.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><h3>New York ice</h3><p>Central Park's frozen lake, city rinks and outdoor sessions are ready-made locations for launches and local activations.</p></span></div>
+      </div>
+      <p class="label rv">Ways to partner</p>
+      <ul class="formats rv">
+        <li>Integrated Shorts</li><li>Dedicated videos</li><li>“Level 1–100” product challenges</li><li>Discount codes &amp; affiliate</li><li>Gear reviews</li><li>Rink &amp; event appearances</li><li>Cross-platform bundles</li>
+      </ul>
+      <p class="label rv">Brands I've worked with</p>
+      <div class="partners">
+        <div class="partner rv">
+          <a class="plate tilt" href="https://bladetechhockey.com" target="_blank" rel="noopener"><img src="assets/bladetech.png" alt="Bladetech Hockey"></a>
+          <p class="partner-cap"><b>Bladetech Hockey</b>Flexible, NHL-approved hockey skate blades</p>
+        </div>
+        <div class="partner rv" style="--d:.08s">
+          <div class="plate tilt"><span class="wm-tb">T<em>-</em>BLADE</span></div>
+          <p class="partner-cap"><b>T-Blade</b>Skate blades · 10% off with code EVTHESKATER10</p>
+        </div>
+        <div class="partner rv" style="--d:.16s">
+          <div class="plate tilt"><span class="wm-ad">American<b>DREAM</b></span></div>
+          <p class="partner-cap"><b>American Dream</b>East Rutherford, New Jersey</p>
+        </div>
+      </div>
+      <p class="label rv">In action</p>
+      <div class="gallery">
+        <figure class="photo tilt rv"><img src="assets/photos/partner-bladetech.jpg" alt="Overhead shot of four hockey skates in a circle, all fitted with gold Bladetech blades" loading="lazy" style="object-position:50% 50%"><figcaption><small>Bladetech Hockey</small>Gold Bladetech blades, ready for the ice</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.06s"><img src="assets/photos/partner-american-dream.jpg" alt="Everest and two other skaters on the rink at American Dream under the mall's glass roof" loading="lazy" style="object-position:50% 55%"><figcaption><small>American Dream</small>On the ice at American Dream</figcaption></figure>
+        <figure class="photo tilt rv" style="--d:.12s"><img src="assets/photos/partner-danny-oshea.jpg" alt="Everest holding Danny O'Shea's Olympic gold medal next to Danny" loading="lazy" style="object-position:50% 40%"><figcaption><small>Collab · Nov 2026</small>With Olympic gold medalist Danny O'Shea</figcaption></figure>
+      </div>
+      <div class="coupon rv">
+        <p>Get 10% off T-Blade with my code</p>
+        <code id="tcode">EVTHESKATER10</code>
+        <button class="btn" type="button" data-copy="EVTHESKATER10" data-msg="Code EVTHESKATER10 copied">Copy code</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MERCH · HILLARY STEP =================
+       When merch drops, replace each <li class="slot">…</li> with a product card like:
+       <li><a class="slot product" href="STORE LINK" target="_blank" rel="noopener"><img src="assets/merch/ITEM.jpg" alt="What it is"><span class="p-name">Product name</span><span class="p-price">$00</span></a></li> -->
+  <section class="page" id="p-merch" data-route="merch" data-label="Merch" data-alt="8790" data-name="Hillary Step" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="alt mono">Hillary Step · 8,790 m</p>
+        <h2 tabindex="-1">Merch</h2>
+        <p>The first evtheskater drop is on its way.</p>
+      </header>
+      <div class="merch">
+        <figure class="photo peek tilt rv"><span class="tag">Sneak peek</span><img src="assets/photos/merch-tee.jpg" alt="Everest mid-jump on the American Dream rink, wearing a black tee with the evtheskater mountain logo on the back" loading="lazy"><figcaption><small>Drop 01</small>The mountain logo tee</figcaption></figure>
+        <div class="drop rv" style="--d:.1s">
+          <h3>Drop 01 is coming</h3>
+          <p>First up: the mountain logo tee. These spots fill up the day it drops.</p>
+          <ul class="slots">
+            <li class="slot"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>Item 01</b><span>Dropping soon</span></li>
+            <li class="slot"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>Item 02</b><span>Dropping soon</span></li>
+            <li class="slot"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>Item 03</b><span>Dropping soon</span></li>
+            <li class="slot"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>Item 04</b><span>Dropping soon</span></li>
+          </ul>
+          <div class="drop-cta">
+            <a class="btn solid" href="https://www.instagram.com/evtheskater/" target="_blank" rel="noopener">Follow on Instagram for the drop</a>
+            <a class="btn" href="https://www.tiktok.com/@evtheskater" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT · SUMMIT ================= -->
+  <section class="page" id="p-contact" data-route="contact" data-label="Work with me" data-alt="8849" data-name="Summit" hidden>
+    <div class="wrap">
+      <div class="summit-card rv">
+        <svg class="flag" viewBox="0 0 60 80" aria-hidden="true">
+          <g class="pole"><rect x="4" y="4" width="2.4" height="74" rx="1.2" fill="#e6f6ff"/>
+          <g class="cloth"><path d="M6.4 6 H50 L42 17 L50 28 H6.4 Z" fill="#7cc7ff"/><path d="M14 23 l7-10 4 5 3-3 6 8z" fill="#f2faff"/></g></g>
+          <path d="M0 78 h60" stroke="#cdeeff" stroke-width="2"/>
+        </svg>
+        <p class="alt mono" style="position:relative;margin-bottom:18px">Summit · 8,849 m</p>
+        <h2 tabindex="-1">Work with me</h2>
+        <p class="lede">Send your brand, product and timeline, and I'll get back to you with ideas and rates.</p>
+        <div class="email">
+          <span id="bizmail">business@evtheskater.com</span>
+          <button class="btn solid" type="button" data-copy-from="bizmail" data-msg="Email copied">Copy email</button>
+          <a class="btn" href="mailto:business@evtheskater.com?subject=Partnership%20with%20evtheskater">Open in mail</a>
+        </div>
+        <ul class="ask">
+          <li><b>Brand &amp; product</b>What you'd like to feature</li>
+          <li><b>Platforms</b>YouTube, TikTok, Instagram or all three</li>
+          <li><b>Timeline</b>Launch date or posting window</li>
+          <li><b>Budget</b>A range helps me plan the idea</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Stats are public counts from youtube.com/@evtheskater, tiktok.com/@evtheskater and instagram.com/evtheskater on Nov 30, 2026. The 1.5B+ total is combined views across all three platforms. Camp altitudes follow Everest's South Col route and are approximate. Bladetech Hockey logo belongs to Bladetech Hockey.</p>
+  <p class="mono">© 2026 evtheskater</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const root = document.documentElement;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  /* ---------- toast + copy ---------- */
+  const toast = $('#toast'); let tt;
+  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1800); }
+  function selectEl(el){ try{ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy],[data-copy-from]'); if (!b) return;
+    const src = b.dataset.copyFrom ? document.getElementById(b.dataset.copyFrom) : null;
+    const text = b.dataset.copy || (src ? src.textContent.trim() : '');
+    const fallback = () => { const t = src || $('#tcode'); if (t && t.offsetParent) selectEl(t); say(t && t.offsetParent ? 'Selected. Press ⌘C or Ctrl+C to copy' : 'Copy failed. The code is ' + text); };
+    try {
+      navigator.clipboard.writeText(text).then(() => say(b.dataset.msg || 'Copied'), fallback);
+    } catch (err) { fallback(); }
+  });
+
+  /* ---------- icicles ---------- */
+  function fringe(host, spans, o){
+    host.querySelector(':scope > .ice-fringe')?.remove();
+    const w = host.clientWidth; if (!w) return;
+    const { min = 5, max = 20, step = 10, drip = .2, grow = false } = o;
+    let d = '', drips = '', deep = 0;
+    for (const [a, b] of spans){
+      let x = a;
+      while (x < b - 2){
+        const wi = Math.min(b - x, step * rand(.55, 1.45));
+        const len = min + Math.pow(Math.random(), 1.7) * (max - min);
+        deep = Math.max(deep, len);
+        const cx = x + wi / 2 + rand(-wi * .12, wi * .12);
+        d += `M${x.toFixed(1)},0 Q${(x + wi * .32).toFixed(1)},${(len * .5).toFixed(1)} ${cx.toFixed(1)},${len.toFixed(1)} Q${(x + wi * .68).toFixed(1)},${(len * .5).toFixed(1)} ${(x + wi).toFixed(1)},0Z`;
+        if (!RM && len > min + (max - min) * .35 && Math.random() < drip)
+          drips += `<i class="drip" style="left:${cx.toFixed(1)}px;top:${(len - 2).toFixed(1)}px;animation-delay:${rand(0, 7).toFixed(2)}s;animation-duration:${rand(3, 6.5).toFixed(2)}s"></i>`;
+        x += wi;
+      }
+    }
+    const el = document.createElement('div');
+    el.className = 'ice-fringe' + (grow ? ' grow' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.width = w + 'px';
+    el.innerHTML = `<svg width="${w}" height="${Math.ceil(deep) + 2}" viewBox="0 0 ${w} ${Math.ceil(deep) + 2}"><rect x="${spans[0][0]}" y="-1.5" width="${spans[spans.length-1][1]-spans[0][0]}" height="2.5" rx="1.2" fill="#eaf8ff" opacity=".8"/><path d="${d}" fill="url(#icefill)"/></svg>${drips}`;
+    host.appendChild(el);
+  }
+  const topbar = $('#topbar');
+  function barIce(){ fringe(topbar, [[0, topbar.clientWidth]], { min: 2, max: 13, step: 11, drip: .05 }); }
+  /* ---------- wordmark frost: icicles and rime spikes grow out of each letter's real edges ----------
+     The letters are drawn onto a hidden canvas exactly where the browser placed them, then each pixel
+     column is scanned for the glyph's top and bottom edge. Icicles hang from flat-ish bottom edges
+     (including under the crossbars of A, H, K and R), rime spikes grow up and out from top edges. */
+  function frostWordmark(wm){
+    const cs = getComputedStyle(wm), fs = parseFloat(cs.fontSize), W = wm.clientWidth;
+    if (!W || !fs) return;
+    if (document.fonts && !document.fonts.check(`800 ${Math.round(fs)}px Unbounded`)) return; // wait for the real font
+    wm.querySelector(':scope > .wm-fx')?.remove();
+    const spans = $$('span', wm);
+    const probe = document.createElement('i');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    wm.appendChild(probe); const base = probe.offsetTop; probe.remove();
+    const P = Math.ceil(fs * .3), dpr = 2, Hc = Math.ceil(base + fs * .5 + P);
+    const cw = Math.ceil(W * dpr), ch = Hc * dpr;
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.scale(dpr, dpr); g.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`; g.fillStyle = '#000';
+    spans.forEach(s => g.fillText(s.textContent, s.offsetLeft, base + P));
+    const px = g.getImageData(0, 0, cw, ch).data, cols = Math.ceil(W);
+    const top = new Float32Array(cols).fill(-1), bot = new Float32Array(cols).fill(-1);
+    for (let x = 0; x < cols; x++){
+      const cx = Math.min(cw - 1, x * dpr + 1);
+      let t = -1, b = -1;
+      for (let y = 0; y < ch; y++) if (px[(y * cw + cx) * 4 + 3] > 140){ t = y; break; }
+      if (t >= 0) for (let y = ch - 1; y >= t; y--) if (px[(y * cw + cx) * 4 + 3] > 140){ b = y; break; }
+      if (t >= 0){ top[x] = t / dpr - P; bot[x] = (b + 1) / dpr - P; }
+    }
+    let capTop = Infinity; top.forEach(v => { if (v > -1 && v < capTop) capTop = v; });
+    if (!isFinite(capTop)) return;
+    const range = (a, b, arr) => { let hi = Infinity, lo = -Infinity; for (let c = Math.floor(a); c < Math.ceil(b); c++){ const v = arr[c]; if (v === -1 || v === undefined) return null; if (v < hi) hi = v; if (v > lo) lo = v; } return [hi, lo]; };
+    const f = n => n.toFixed(1);
+    let ice = '', rime = '', glints = '', drips = '';
+    const tips = [];
+    spans.forEach(s => {
+      const L = s.offsetLeft + fs * .01, R = s.offsetLeft + s.offsetWidth - fs * .02;
+      // icicles under the bottom edges
+      for (let x = L; x < R;){
+        const x0 = x, x1 = Math.min(R, x + fs * rand(.055, .12));
+        x = x1 + (Math.random() < .3 ? fs * rand(.015, .05) : 0);
+        if (x1 - x0 < fs * .035 || Math.random() < .1) continue;
+        const r = range(x0, x1, bot); if (!r) continue;
+        const [hi, lo] = r, ww = x1 - x0;
+        if (lo - hi > ww * 1.5) continue;                 // too steep: water runs off, nothing forms
+        const inner = lo < base - fs * .12;              // under a crossbar, inside the letter
+        const maxL = inner ? fs * .24 : fs * .66;
+        const len = fs * .05 + Math.pow(Math.random(), 2) * (maxL - fs * .05);
+        const y0 = hi - 1.5, ty = lo + len, cx = x0 + ww / 2 + rand(-.12, .12) * ww, h = ty - y0;
+        const d = (.3 + (cx / W) * 1.1 + rand(0, .25)).toFixed(2);
+        ice += `<path class="spk" style="animation-delay:${d}s" d="M${f(x0)},${f(y0)}C${f(x0 + ww * .05)},${f(y0 + h * .3)} ${f(cx - ww * .1)},${f(ty - h * .25)} ${f(cx)},${f(ty)}C${f(cx + ww * .12)},${f(ty - h * .28)} ${f(x1 - ww * .04)},${f(y0 + h * .28)} ${f(x1)},${f(y0)}Z"/>`;
+        if (len > fs * .3) tips.push([cx, ty, +d]);
+      }
+      // rime spikes off the top edges, leaning a little into the wind
+      for (let x = L + fs * .01; x < R;){
+        const x0 = x, x1 = Math.min(R, x + fs * rand(.028, .06));
+        x = x1 + fs * rand(.008, .06);
+        if (x1 - x0 < fs * .02 || Math.random() > .62) continue;
+        const r = range(x0, x1, top); if (!r) continue;
+        const [hi, lo] = r, ww = x1 - x0;
+        if (hi > capTop + fs * .14 && Math.random() < .75) continue;   // mostly skip inner tops (inside V)
+        const slope = (top[Math.min(cols - 1, Math.ceil(x1) - 1)] - top[Math.floor(x0)]) / Math.max(1, ww);
+        const n = Math.hypot(slope, 1); let ux = slope / n * .9 - .16, uy = -1 / n;
+        const k = Math.hypot(ux, uy); ux /= k; uy /= k;
+        const len = fs * (.03 + Math.pow(Math.random(), 2.3) * .17) + (lo - hi);
+        const bx = x0 + ww / 2, by = lo + 1.5, tx = bx + ux * len, ty = by + uy * len;
+        const d = (.15 + (bx / W) * 1.1 + rand(0, .2)).toFixed(2);
+        rime += `<path class="spk up" style="animation-delay:${d}s" d="M${f(x0)},${f(by)}Q${f(bx - ww * .08 + ux * len * .5)},${f(by + uy * len * .5)} ${f(tx)},${f(ty)}Q${f(bx + ww * .08 + ux * len * .5)},${f(by + uy * len * .5)} ${f(x1)},${f(by)}Z"/>`;
+        if (len > fs * .14) tips.push([tx, ty, +d]);
+      }
+    });
+    // a few slow glints on the longest tips, and meltwater drips off the longest icicles
+    tips.sort(() => Math.random() - .5).slice(0, 4).forEach(([x, y, d]) => {
+      const q = fs * .07;
+      glints += `<path class="glint" style="animation-delay:${(d + 1.2 + rand(0, 5)).toFixed(2)}s" d="M${f(x)},${f(y - q)}L${f(x + q * .22)},${f(y - q * .22)}L${f(x + q)},${f(y)}L${f(x + q * .22)},${f(y + q * .22)}L${f(x)},${f(y + q)}L${f(x - q * .22)},${f(y + q * .22)}L${f(x - q)},${f(y)}L${f(x - q * .22)},${f(y - q * .22)}Z"/>`;
+    });
+    if (!RM) tips.filter(t => t[1] > base).slice(0, 6).forEach(([x, y, d]) => {
+      if (Math.random() < .6) drips += `<i class="drip" style="left:${f(x)}px;top:${f(y - 2)}px;animation-delay:${(d + 1.5 + rand(0, 6)).toFixed(2)}s;animation-duration:${rand(3.5, 6.5).toFixed(2)}s"></i>`;
+    });
+    const fx = document.createElement('div');
+    fx.className = 'wm-fx'; fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML = `<svg width="${cols}" height="${Math.ceil(base + fs * .8)}"><defs>
+      <linearGradient id="wmIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".4" stop-color="#dcf3ff" stop-opacity=".9"/><stop offset=".8" stop-color="#8fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc7ff" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="wmRime" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".6" stop-color="#dcf3ff" stop-opacity=".85"/><stop offset="1" stop-color="#a9dcff" stop-opacity=".45"/></linearGradient>
+    </defs><g fill="url(#wmRime)" stroke="rgba(240,250,255,.5)" stroke-width=".6">${rime}</g><g fill="url(#wmIce)" stroke="rgba(240,250,255,.55)" stroke-width=".7">${ice}</g><g fill="#fff">${glints}</g></svg>${drips}`;
+    wm.appendChild(fx);
+  }
+  function buildIce(scope){
+    const wm = $('#wordmark', scope);
+    if (wm && wm.clientWidth) frostWordmark(wm);
+    $$('.slab', scope).forEach(s => fringe(s, [[12, s.clientWidth - 12]], { min: 3, max: 15, step: 9, drip: .1 }));
+    $$('.plate', scope).forEach(p => fringe(p, [[14, p.clientWidth - 14]], { min: 3, max: 16, step: 9, drip: .12 }));
+  }
+
+  /* ---------- count-up + reveals ---------- */
+  function fmt(v, el){ const dec = +(el.dataset.dec || 0); return v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (el.dataset.suffix || ''); }
+  function countUp(el){
+    if (RM || el.dataset.done) return; el.dataset.done = 1;
+    const to = +el.dataset.to, t0 = performance.now(), dur = 1600;
+    const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * p); el.textContent = fmt(p < 1 ? to * e : to, el); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !RM){
+    const io = new IntersectionObserver(ents => ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      const t = en.target; t.classList.add('in'); io.unobserve(t);
+      $$('[data-to]', t).forEach(countUp); if (t.dataset.to) countUp(t);
+    }), { threshold: .15 });
+    $$('.rv').forEach(el => io.observe(el));
+  }
+
+  /* ---------- tilt on ice blocks and photos ---------- */
+  if (!RM && matchMedia('(hover:hover)').matches){
+    $$('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* ---------- scroll-linked motion ----------
+     Values are tied directly to scroll position (not one-shot triggers), so scrolling back reverses them.
+     rise: fades and lifts into place; par: photo drifts inside its frame; read: words light up in order;
+     pin: the sticky video scene; out: the hero eases back as you scroll past it. */
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  if (!RM){
+    $$('.slots .slot').forEach((el, i) => el.style.setProperty('--d', (i % 4) * .06 + 's'));
+    $$('.lc').forEach((el, i) => el.style.setProperty('--d', i * .07 + 's'));
+    $$('.strip .photo,.receipts .photo,.gallery .photo,.portrait,.peek,.stats .tile,.partners .plate,.slots .slot,.lc,.why > div')
+      .forEach(el => { el.dataset.sc = 'rise'; el.classList.add('sc-rise'); });
+    $$('.strip .photo,.receipts .photo,.gallery .photo,.portrait,.peek').forEach(el => el.classList.add('par'));
+    $('.hero-grid').dataset.sc = 'out';
+    $('#film').dataset.sc = 'pin';
+    // statement: one span per word, lit in order by scroll progress
+    const stm = $('#statement');
+    if (stm){
+      let i = 0; const frag = document.createDocumentFragment();
+      [...stm.childNodes].forEach(n => n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)){ frag.append(' '); return; }
+        const w = document.createElement('span'); w.className = 'w' + (n.nodeType === 1 ? ' hi' : '');
+        w.textContent = t; w.style.setProperty('--i', i++); frag.append(w);
+      }));
+      stm.textContent = ''; stm.append(frag); stm.style.setProperty('--n', i); stm.dataset.sc = 'read';
+    }
+    // section titles: words rise out of a mask when the page opens
+    $$('h2').forEach(h => {
+      if (h.children.length) return;
+      const words = h.textContent.trim().split(/\s+/);
+      h.textContent = '';
+      words.forEach((w, k) => {
+        if (k) h.append(' ');
+        const o = document.createElement('span'), i = document.createElement('i');
+        o.className = 'wd'; o.style.setProperty('--k', k); i.textContent = w; o.append(i); h.append(o);
+      });
+      h.classList.add('split');
+    });
+  }
+  let scList = [], scRaf = 0;
+  function scCollect(page){
+    scList = RM ? [] : $$('[data-sc]', page).map(el => ({ el, mode: el.dataset.sc, lag: Math.min(.5, (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1.8) }));
+  }
+  function scTick(){
+    scRaf = 0;
+    if (!scList.length) return;
+    const vh = innerHeight, sy = scrollY, maxS = Math.max(0, document.documentElement.scrollHeight - vh);
+    for (const s of scList){
+      const r = s.el.getBoundingClientRect(), st = s.el.style;
+      if (s.mode === 'rise'){
+        // finishes by the time the element's top reaches 72% of the screen, or by the end of the page if it can't get that high
+        const end = Math.max(vh * .72, r.top + sy - maxS - 2), span = vh * .34;
+        let p = clamp01((end + span - r.top) / span);
+        if (s.lag) p = clamp01((p - s.lag) / (1 - s.lag));
+        st.setProperty('--sp', easeOut(p).toFixed(4));
+        st.setProperty('--st', clamp01((vh - r.top) / (vh + r.height)).toFixed(4));
+      } else if (s.mode === 'read'){
+        st.setProperty('--sp', clamp01((vh * .86 - r.top) / (r.height + vh * .36)).toFixed(4));
+      } else if (s.mode === 'pin'){
+        const p = clamp01(-r.top / Math.max(1, r.height - vh));
+        st.setProperty('--a', easeIO(clamp01(p / .5)).toFixed(4));
+        st.setProperty('--b', easeOut(clamp01((p - .42) / .28)).toFixed(4));
+        st.setProperty('--c', p.toFixed(4));
+      } else if (s.mode === 'out'){
+        st.setProperty('--out', easeOut(clamp01(sy / (vh * .95))).toFixed(4));
+      }
+    }
+  }
+  const scQueue = () => { if (!scRaf) scRaf = requestAnimationFrame(scTick); };
+  addEventListener('scroll', scQueue, { passive: true });
+  addEventListener('resize', scQueue);
+
+  /* ---------- film: plays only while on screen; the button pauses it for good ---------- */
+  const vid = $('#filmvid'), vbtn = $('#filmbtn');
+  if (vid && vbtn){
+    let userPaused = RM;
+    const sync = () => { const p = vid.paused; vbtn.setAttribute('aria-pressed', String(p)); vbtn.setAttribute('aria-label', p ? 'Play video' : 'Pause video'); };
+    vbtn.addEventListener('click', () => { if (vid.paused){ userPaused = false; vid.play().catch(() => {}); } else { userPaused = true; vid.pause(); } });
+    vid.addEventListener('play', sync); vid.addEventListener('pause', sync); sync();
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(([en]) => { if (en.isIntersecting && !userPaused) vid.play().catch(() => {}); else if (!vid.paused) vid.pause(); }, { threshold: .25 }).observe($('.film-card'));
+  }
+
+  /* ---------- 1.5B+ : reels spin and land, then frost flash + ice spray off the number. Click to spin again. ---------- */
+  const bv = $('#bigv'); let bvT = 0;
+  function rollBig(){
+    if (!bv || RM) return;
+    const reel = (to, extra) => { let s = ''; for (let k = 0; k <= 20 + to; k++) s += (k % 10) + (k < 20 + to ? '\n' : ''); return `<span class="dg" aria-hidden="true"><span class="reel" style="--to:${20 + to};${extra}">${s}</span></span>`; };
+    bv.innerHTML = `<span class="sr">1.5B+</span>` + reel(1, '--t:1.5s') + '<span class="dot" aria-hidden="true">.</span>' + reel(5, '--t:1.85s;--dl:.1s') + '<span class="u" aria-hidden="true">B</span><span class="pl" aria-hidden="true">+</span>';
+    bv.classList.add('bv'); bv.classList.remove('go'); bv.parentElement.classList.add('pre');
+    void bv.offsetWidth;
+    setTimeout(() => { bv.classList.add('go'); bv.parentElement.classList.remove('pre'); }, 40);
+    clearTimeout(bvT);
+    bvT = setTimeout(() => { const r = bv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) burst(r.right - r.height * .2, r.top + r.height * .5, 110, 1); }, 2100);
+  }
+  if (bv) bv.addEventListener('click', rollBig);
+
+  /* ---------- live counts: read counts.json now and every minute; digits roll to new values ---------- */
+  const odos = $$('.odo[data-k]'), liveTime = $('#live-time'), liveEl = $('#live');
+  let liveData = null, liveSeen = false;
+  function odoSet(el, n){
+    const str = n.toLocaleString('en-US'), prev = el.dataset.v;
+    el.setAttribute('aria-label', str);
+    if (prev === str) return false;
+    if (!prev || prev.length !== str.length){
+      el.textContent = '';
+      [...str].forEach(ch => {
+        const c = document.createElement('span'); c.setAttribute('aria-hidden', 'true');
+        if (/\d/.test(ch)){ c.className = 'oc'; const r = document.createElement('span'); r.className = 'or'; r.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9'; c.append(r); }
+        else { c.className = 'os'; c.textContent = ch; }
+        el.append(c);
+      });
+      void el.offsetWidth;
+    }
+    const reels = $$('.or', el);
+    [...str].filter(c => /\d/.test(c)).forEach((c, i) => { reels[i].style.transitionDelay = (i * .05).toFixed(2) + 's'; reels[i].style.transform = `translate3d(0,${-c}em,0)`; });
+    el.dataset.v = str;
+    return !!prev;
+  }
+  function liveStamp(){
+    if (!liveTime || !liveData) return;
+    const at = new Date(liveData.updated), m = Math.round((Date.now() - at) / 60000);
+    if (isNaN(m)) { liveTime.textContent = ''; return; }
+    liveTime.textContent = m < 1 ? 'Updated just now' : m < 60 ? `Updated ${m} min ago` : m < 48 * 60 ? `Updated ${Math.round(m / 60)} h ago` : 'Updated ' + at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    liveEl.classList.toggle('stale', m > 6 * 60);
+  }
+  function liveApply(){
+    if (!liveData || !liveSeen) return;
+    odos.forEach(el => {
+      const v = Number(liveData[el.dataset.k]), ok = liveData[el.dataset.k] != null && Number.isFinite(v) && v > 0;
+      el.closest('.lc').classList.toggle('approx', !ok);   // no exact number in the file: keep the public rounded one, labelled
+      if (ok && odoSet(el, Math.round(v))){
+        const c = el.closest('.lc'); c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 1400);
+      }
+    });
+    liveStamp();
+  }
+  async function pullCounts(){
+    try {
+      const r = await fetch('counts.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (j && typeof j === 'object'){ liveData = j; liveApply(); }
+    } catch (e) { /* offline or no file yet: keep what's showing */ }
+  }
+  if (liveEl){
+    pullCounts();
+    setInterval(() => { if (!document.hidden) pullCounts(); }, 60000);
+    setInterval(liveStamp, 30000);
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(([en]) => { if (en.isIntersecting && !liveSeen){ liveSeen = true; liveApply(); } }, { threshold: .3 }).observe(liveEl);
+    else liveSeen = true;
+  }
+
+  /* ---------- timeline: tap to enlarge on touch, spine fills as you scroll ---------- */
+  const moments = $$('.moment'), tlwrap = $('#tlwrap');
+  moments.forEach(m => {
+    m.addEventListener('click', () => {
+      const was = m.classList.contains('open');
+      moments.forEach(o => o.classList.remove('open'));
+      if (!was) m.classList.add('open');
+    });
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.click(); } if (e.key === 'Escape') m.classList.remove('open'); });
+  });
+  function tlFill(){
+    if (current !== 'timeline') return;
+    const r = tlwrap.getBoundingClientRect(), line = innerHeight * .6;
+    const p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+    tlwrap.style.setProperty('--fill', (p * 100).toFixed(2) + '%');
+    moments.forEach(m => { const mr = m.getBoundingClientRect(); m.classList.toggle('lit', mr.top + mr.height * .38 < line); });
+  }
+
+  /* ---------- altimeter: tweens to the current page's camp ---------- */
+  const LO = 5364, HI = 8849, altv = $('#altv'), altc = $('#altc'), hudEl = $('.hud');
+  let alt = LO, progress = 0, tw = 0;
+  function applyAlt(){
+    progress = (alt - LO) / (HI - LO);
+    altv.textContent = Math.round(alt).toLocaleString('en-US');
+    hudEl.style.setProperty('--p', progress.toFixed(3));
+    root.style.setProperty('--cold', (.18 + progress * .55).toFixed(3));
+    if (!RM){
+      $('#r1').style.transform = `translateY(${(progress * 110).toFixed(1)}px)`;
+      $('#r2').style.transform = `translateY(${(progress * 170).toFixed(1)}px)`;
+      $('#r3').style.transform = `translateY(${(progress * 240).toFixed(1)}px)`;
+    }
+  }
+  function climbTo(target, name){
+    altc.textContent = name;
+    const from = alt, t0 = performance.now(), dur = RM ? 0 : 1100;
+    cancelAnimationFrame(tw);
+    const step = now => {
+      const p = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3);
+      alt = from + (target - from) * e; applyAlt();
+      if (p < 1) tw = requestAnimationFrame(step);
+    };
+    tw = requestAnimationFrame(step);
+  }
+
+  let summited = false;
+  function summit(){
+    if (summited) return; summited = true;
+    document.body.classList.add('reached');
+    setTimeout(() => { const f = $('.flag').getBoundingClientRect(); burst(f.left + f.width * .2, f.top + f.height * .9, 90, -1); }, 450);
+    say('8,849 m. Summit reached');
+  }
+
+  /* ---------- pages + top nav ---------- */
+  const pages = $$('.page');
+  const routes = pages.map(p => p.dataset.route);
+  const legacy = { base: 'home', camp1: 'stats', camp2: 'about', camp3: 'timeline', camp4: 'videos', balcony: 'partners', summit: 'contact' };
+  const navLinks = $$('#nav a'), menuBtn = $('#menubtn'), freeze = $('#freeze');
+  let current = null, lastDown = { x: innerWidth / 2, y: 0, t: 0 };
+
+  // "next camp" link at the bottom of every page
+  pages.forEach((p, i) => {
+    const nx = pages[i + 1]; if (!nx) return;
+    const a = document.createElement('a');
+    a.className = 'next'; a.href = '#' + nx.dataset.route;
+    a.innerHTML = `<span>Next camp · ${nx.dataset.name} · ${(+nx.dataset.alt).toLocaleString('en-US')} m</span><b>${nx.dataset.label} <em>→</em></b>`;
+    $('.wrap', p).appendChild(a);
+  });
+
+  function routeFromHash(){
+    let h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    h = legacy[h] || h;
+    return routes.includes(h) ? h : 'home';
+  }
+  function closeMenu(){ topbar.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+
+  function show(route, first){
+    if (route === current) return;
+    const next = pages[routes.indexOf(route)];
+    const swap = () => {
+      pages.forEach(p => { p.hidden = p !== next; p.classList.remove('enter'); });
+      scrollTo(0, 0); lastY = 0; vel = 0;
+      if (!first && !RM){ void next.offsetWidth; next.classList.add('enter'); }
+      navLinks.forEach(a => a.getAttribute('href') === '#' + route ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      moments.forEach(m => m.classList.remove('open'));
+      buildIce(next);
+      $$('[data-to]', next).forEach(el => { if (!el.closest('.rv')) countUp(el); });
+      climbTo(+next.dataset.alt, next.dataset.name);
+      if (!first){ const h = $('h1[tabindex], h2[tabindex]', next); if (h) h.focus({ preventScroll: true }); }
+      tlFill();
+      scCollect(next); scTick();
+      $$('h2.split', next).forEach(h => { h.classList.remove('h-in'); void h.offsetWidth; setTimeout(() => h.classList.add('h-in'), 40); });
+      if (route === 'home') setTimeout(rollBig, first ? 250 : 350);
+      if (route === 'contact') summit();
+    };
+    current = route;
+    if (first || RM){ swap(); return; }
+    const recent = performance.now() - lastDown.t < 800;
+    freeze.style.setProperty('--x', (recent ? lastDown.x : innerWidth / 2) + 'px');
+    freeze.style.setProperty('--y', (recent ? lastDown.y : 0) + 'px');
+    freeze.classList.remove('out'); freeze.classList.add('on');
+    setTimeout(() => {
+      swap();
+      freeze.classList.add('out');
+      setTimeout(() => freeze.classList.remove('on', 'out'), 560);
+    }, 360);
+  }
+
+  addEventListener('hashchange', () => { closeMenu(); show(routeFromHash()); });
+  addEventListener('pointerdown', e => { lastDown = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    closeMenu();
+    if (a.getAttribute('href') === '#' + current){ e.preventDefault(); scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }
+  });
+  menuBtn.addEventListener('click', () => { const o = topbar.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { barIce(); const p = pages[routes.indexOf(current)]; if (p) buildIce(p); }, 150); };
+  addEventListener('resize', rebuild);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(rebuild);
+
+  addEventListener('scroll', tlFill, { passive: true });
+  addEventListener('resize', tlFill);
+
+  /* ---------- snow, stars, skate trail and ice spray ---------- */
+  const cv = $('#snow'), ctx = cv.getContext('2d');
+  const cv2 = $('#spray'), ctx2 = cv2.getContext('2d');   // spray + skate trail, drawn above the page
+  let W, H, DPR, flakes = [], stars = [], parts = [], trail = [];
+  let mx = -999, my = -999, lastY = scrollY, vel = 0, wind = 0, pvx = 1;
+  const sprite = (() => {
+    const s = 64, c = document.createElement('canvas'); c.width = c.height = s;
+    const g = c.getContext('2d'); g.translate(s / 2, s / 2);
+    g.strokeStyle = 'rgba(240,250,255,.95)'; g.lineWidth = 2.6; g.lineCap = 'round';
+    for (let i = 0; i < 6; i++){
+      g.rotate(Math.PI / 3); g.beginPath();
+      g.moveTo(0, 0); g.lineTo(0, -28);
+      g.moveTo(0, -12); g.lineTo(7, -19); g.moveTo(0, -12); g.lineTo(-7, -19);
+      g.moveTo(0, -21); g.lineTo(5, -26); g.moveTo(0, -21); g.lineTo(-5, -26);
+      g.stroke();
+    }
+    return c;
+  })();
+  function size(){
+    DPR = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cv2.width = W * DPR; cv2.height = H * DPR; ctx2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.round(Math.min(260, W * H / 6500) * (RM ? .4 : 1));
+    flakes = Array.from({ length: n }, () => mk(true));
+    stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: rand(0, W), y: rand(0, H * .6), r: rand(.3, 1.2), p: rand(0, 6.28) }));
+  }
+  function mk(any){
+    const z = Math.pow(Math.random(), 1.6) * .9 + .1;
+    return { x: rand(0, W), y: any ? rand(0, H) : rand(-40, -5), z, r: .6 + z * 2.4, sp: .25 + z * 1.15, ph: rand(0, 6.28), rot: rand(0, 6.28), vr: rand(-.02, .02), big: z > .88 };
+  }
+  size(); addEventListener('resize', size);
+
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse'){
+      pvx = e.clientX - mx || pvx; mx = e.clientX; my = e.clientY;
+      trail.push({ x: mx, y: my, t: performance.now() });
+      if (trail.length > 40) trail.shift();
+      if (e.buttons & 1 && Math.random() < .5) burst(mx, my, 6, Math.sign(pvx));
+    }
+  }, { passive: true });
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,input,code,#pressbio,#bizmail,.topbar')) return;
+    burst(e.clientX, e.clientY, 70, Math.sign(pvx) || (Math.random() < .5 ? -1 : 1));
+  });
+  function burst(x, y, n, dir){
+    if (RM) return;
+    for (let i = 0; i < n; i++){
+      const a = -Math.PI / 2 + dir * rand(.15, 1.25) + rand(-.25, .25), s = rand(2.5, 11);
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, dec: rand(.012, .028), r: rand(.6, 2.4), c: Math.random() < .3 ? '#9fd8ff' : '#f4fbff' });
+    }
+    if (parts.length > 900) parts.splice(0, parts.length - 900);
+  }
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(3, (now - last) / 16.67); last = now;
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (dy - vel) * .2;
+    wind += (Math.sin(now * .00023) * .6 - wind) * .01;
+    ctx.clearRect(0, 0, W, H);
+
+    // stars brighten as you climb
+    const sa = Math.max(0, progress - .05);
+    if (sa > 0){
+      for (const s of stars){
+        ctx.globalAlpha = sa * (.45 + .45 * Math.sin(now * .002 + s.p));
+        ctx.fillStyle = '#e8f6ff'; ctx.fillRect(s.x, s.y, s.r, s.r);
+      }
+    }
+
+    // snow
+    for (const f of flakes){
+      f.y += f.sp * dt - vel * f.z * .45;
+      f.x += (Math.sin(now * .0007 + f.ph) * .45 + wind + vel * .02) * f.z * dt;
+      const ddx = f.x - mx, ddy = f.y - my, d2 = ddx * ddx + ddy * ddy;
+      if (d2 < 8100){ const k = (1 - d2 / 8100) * 2.2 * f.z; const d = Math.sqrt(d2) || 1; f.x += ddx / d * k; f.y += ddy / d * k; }
+      if (f.y > H + 20){ Object.assign(f, mk(false)); }
+      if (f.y < -50){ f.y = H + 10; }
+      if (f.x > W + 20) f.x = -20; else if (f.x < -20) f.x = W + 20;
+      ctx.globalAlpha = .25 + f.z * .7;
+      if (f.big){
+        f.rot += f.vr * dt; const s = f.r * 4.2;
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(sprite, -s / 2, -s / 2, s, s); ctx.restore();
+      } else {
+        ctx.fillStyle = '#eef8ff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+
+    // skate blade trail (two parallel scratches) and ice spray go on the top canvas
+    ctx2.clearRect(0, 0, W, H);
+    const tNow = performance.now();
+    while (trail.length && tNow - trail[0].t > 650) trail.shift();
+    if (trail.length > 2){
+      ctx2.lineCap = 'round';
+      for (let i = 1; i < trail.length; i++){
+        const a = trail[i - 1], b = trail[i], age = 1 - (tNow - b.t) / 650;
+        const dx = b.x - a.x, dy2 = b.y - a.y, L = Math.hypot(dx, dy2) || 1, nx = -dy2 / L * 3, ny = dx / L * 3;
+        ctx2.globalAlpha = age * .5; ctx2.strokeStyle = '#d6f0ff'; ctx2.lineWidth = 1.1;
+        ctx2.beginPath(); ctx2.moveTo(a.x + nx, a.y + ny); ctx2.lineTo(b.x + nx, b.y + ny); ctx2.moveTo(a.x - nx, a.y - ny); ctx2.lineTo(b.x - nx, b.y - ny); ctx2.stroke();
+      }
+    }
+    ctx2.lineCap = 'round';
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i];
+      p.vx *= .965; p.vy = p.vy * .965 + .28 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.dec * dt;
+      if (p.life <= 0){ parts.splice(i, 1); continue; }
+      ctx2.globalAlpha = p.life;
+      ctx2.strokeStyle = p.c; ctx2.lineWidth = p.r;
+      ctx2.beginPath(); ctx2.moveTo(p.x, p.y); ctx2.lineTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); ctx2.stroke();
+    }
+    ctx2.globalAlpha = 1;
+    if (!RM) requestAnimationFrame(frame);
+  }
+
+  /* ---------- start ---------- */
+  barIce();
+  show(routeFromHash(), true);
+  requestAnimationFrame(frame);
+})();
+</script>
