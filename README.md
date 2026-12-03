@@ -63,6 +63,13 @@ The tutorials are the `FIRST` and `LEVELS` lists in the script in `index.html`: 
 and view count. Thumbnails and the player load from YouTube. Ticked-off lessons are saved in the visitor's own
 browser only.
 
+## Clips (`assets/video/clips`)
+
+The "Out on the ice" shelf on Home plays short silent clips: `NAME.mp4` (540×960 H.264, about 1 MB for 6 s)
+plus `NAME.jpg` (the poster shown before it loads). Each clip is one `<figure class="clip">` in `index.html`.
+A clip only downloads when it scrolls near the screen, plays while it is mostly in view, and pauses when it
+leaves. Strip location and camera data from anything added here (`exiftool -all= --icc_profile:all FILE`).
+
 ## Preview locally
 
 ```bash

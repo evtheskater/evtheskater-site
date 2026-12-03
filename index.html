@@ -760,6 +760,35 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
   transform:translateX(-70%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .trophy:hover .medal>span::after{transform:translateX(70%)}
 
+
+/* ---------- clips: short silent loops from the camera roll ---------- */
+.clips-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+.clips-head .label{margin:0}
+.cl-sub{margin:6px 0 0;font-size:14.5px;color:var(--mist)}
+.cl-nav{display:flex;gap:8px;flex:none}
+.cl-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(8,20,39,.72);color:var(--snow);cursor:pointer;
+  display:grid;place-items:center;transition:border-color .2s,background .2s,opacity .2s}
+.cl-nav button:hover{border-color:var(--glacier);background:rgba(20,48,86,.85)}
+.cl-nav button:disabled{opacity:.35;cursor:default}
+.cl-nav svg{width:16px;height:16px}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px) / 4);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 6px;outline:none}
+.clips::-webkit-scrollbar{display:none}
+.clips:focus-visible{box-shadow:0 0 0 2px var(--glacier);border-radius:20px}
+.clip{position:relative;margin:0;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b1d3a;scroll-snap-align:start;min-width:0;
+  border:1px solid rgba(200,236,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,8,24,.5)}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,22,.35),transparent 22%,transparent 58%,rgba(4,10,22,.88))}
+.clip figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:13.5px;font-weight:600;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.clip figcaption small{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);margin-bottom:3px}
+.clip-tog{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(4,10,22,.5);border:1px solid rgba(220,245,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.clip-tog svg{width:13px;height:13px}
+.clip-tog .pl{display:none}
+.clip-tog[aria-pressed="true"] .pa{display:none}
+.clip-tog[aria-pressed="true"] .pl{display:block}
+.clips-fine{margin:12px 0 0}
+
 @media (max-width:1100px){
   .lessons{grid-template-columns:repeat(4,minmax(0,1fr))}
   .t-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -770,6 +799,8 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
     scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
   .lessons::-webkit-scrollbar{display:none}
   .lesson{scroll-snap-align:start}
+  .clips{grid-auto-columns:40%;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px}
+  .cl-nav{display:none}
   .ls-shot .play{opacity:1;transform:none;width:36px;height:36px;margin:-18px 0 0 -18px}
   .ls-shot .play svg{width:14px;height:14px}
   .goals,.t-feature{grid-template-columns:minmax(0,1fr)}
@@ -789,6 +820,8 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
   .lh-act{margin-top:12px;gap:8px}
   .lh-act .btn{padding:7px 12px;font-size:12px}
   .lessons{grid-auto-columns:46%}
+  .clips{grid-auto-columns:58%;gap:10px}
+  .clip figcaption{left:12px;right:12px;bottom:10px;font-size:12.5px}
   .ch-head{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
   .ch-c{grid-column:2;justify-self:start}
   .map-stats{gap:22px}
@@ -1054,6 +1087,53 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
         <figure class="photo tilt rv" style="--d:.12s"><img src="assets/photos/home-indoor-session.jpg" alt="Everest standing on an indoor rink in red gloves, with American flags hanging from the roof" loading="lazy" style="object-position:50% 40%"><figcaption><small>Apr 2026</small>Indoor ice, spring session</figcaption></figure>
         <figure class="photo tilt rv" style="--d:.18s"><img src="assets/photos/home-skate-circle.jpg" alt="Overhead shot of a circle of skaters' boots and blades on white ice" loading="lazy"><figcaption><small>Sep 2026</small>Skate circle</figcaption></figure>
       </div>
+
+      <div class="clips-head strip-head">
+        <div><p class="label">Out on the ice</p><p class="cl-sub">Clips straight from my camera roll. They play while they're on screen.</p></div>
+        <div class="cl-nav"><button type="button" id="clprev" aria-label="Previous clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="clnext" aria-label="More clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="clips" id="clips" tabindex="0" role="region" aria-label="Clips from my camera roll">
+        <figure class="clip rv">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/turquoise.mp4" data-poster="assets/video/clips/turquoise.jpg" aria-label="A skater gliding across clear turquoise wild ice under a pink and orange sunset sky"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Wild ice at sunset"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Feb 2026</small>Wild ice at sunset</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.06s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/lakesunset.mp4" data-poster="assets/video/clips/lakesunset.jpg" aria-label="Everest skating toward the camera on the frozen Central Park lake, backlit by the low sun between the towers"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Central Park lake, frozen solid"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Jan 2026</small>Central Park lake, frozen solid</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.12s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/ferris.mp4" data-poster="assets/video/clips/ferris.jpg" aria-label="An outdoor rink glowing purple under a lit-up Ferris wheel at dusk"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Under the Ferris wheel, Montreal"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Feb 2025</small>Under the Ferris wheel, Montreal</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.18s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/lakenight.mp4" data-poster="assets/video/clips/lakenight.jpg" aria-label="Everest skating across the frozen Central Park lake at night with the lit Midtown skyline reflected in the ice"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: The frozen lake after dark"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Dec 2025</small>The frozen lake after dark</figcaption>
+        </figure>
+        <figure class="clip rv">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/forest.mp4" data-poster="assets/video/clips/forest.jpg" aria-label="A path of ice winding through a snowy pine forest"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: An ice trail through the woods"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Feb 2025</small>An ice trail through the woods</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.06s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/pinkdome.mp4" data-poster="assets/video/clips/pinkdome.jpg" aria-label="Everest skating on an indoor rink under a curved roof, the ice lit pink and blue"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Under the dome lights"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Nov 2024</small>Under the dome lights</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.12s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/everestlake.mp4" data-poster="assets/video/clips/everestlake.jpg" aria-label="Everest skating on the frozen Central Park lake under big clouds with the skyline in the distance"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Midtown behind me"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Jan 2026</small>Midtown behind me</figcaption>
+        </figure>
+        <figure class="clip rv" style="--d:0.18s">
+          <video muted playsinline loop preload="none" data-src="assets/video/clips/wollman.mp4" data-poster="assets/video/clips/wollman.jpg" aria-label="A skater sliding across Wollman Rink at night under the park lights, then getting back up"></video>
+          <button class="clip-tog" type="button" aria-pressed="false" aria-label="Pause: Home ice after dark"><svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><small>Nov 2025</small>Home ice after dark</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -1206,6 +1286,12 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
         <ol class="tl">
           <li class="moment rv" tabindex="0">
             <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2022-first-clips.jpg" alt="Young Everest in a yellow hoodie taking a selfie against a blue winter sky" loading="lazy" style="object-position:50% 64%"></figure>
+              <div class="blurb"><time datetime="2021-12-16">Dec 2021</time><h3>First clips</h3><p>The oldest skating videos in my camera roll: a few seconds of skating along the boards in Central Park.</p><small class="pnote">Photo: Feb 18, 2022</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
               <figure class="shot"><img src="assets/photos/tl-2022-hockey.jpg" alt="Young Everest in Bauer hockey gear with wet, messy hair" loading="lazy" style="object-position:50% 40%"></figure>
               <div class="blurb"><time datetime="2022-12">Dec 2022</time><h3>Hockey kid first</h3><p>Before @evtheskater, there was hockey gear and helmet hair.</p></div>
             </div>
@@ -1248,8 +1334,20 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
           </li>
           <li class="moment rv" tabindex="0">
             <div class="card">
-              <figure class="shot"><div class="ph"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 4v56M7.8 18l48.4 28M7.8 46L56.2 18M24 9l8 7 8-7M24 55l8-7 8 7"/></svg><b>86M</b><span>views</span></div></figure>
-              <div class="blurb"><time datetime="2026-01-29">Jan 29, 2026</time><h3>Central Park freezes over</h3><p>The sound of blades on Central Park's frozen lake turns into an 86M-view ASMR Short.</p></div>
+              <figure class="shot"><img src="assets/photos/tl-2025-montreal.jpg" alt="An outdoor rink glowing purple under a lit-up Ferris wheel at dusk in Montreal" loading="lazy" style="object-position:50% 55%"></figure>
+              <div class="blurb"><time datetime="2025-02">Feb 2025</time><h3>Road trip north</h3><p>A rink under the Ferris wheel in Montreal, an ice trail through a snowy forest, and 7.8 km of the Rideau Canal in Ottawa.</p><small class="pnote">Photo: Montreal, Feb 21, 2025</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2026-frozen-lake.jpg" alt="Everest mid-jump on the frozen Central Park lake, backlit by the low sun between the towers" loading="lazy" style="object-position:50% 46%"></figure>
+              <div class="blurb"><time datetime="2026-01-29">Jan 29, 2026</time><h3>Central Park freezes over</h3><p>The sound of blades on Central Park's frozen lake turns into an 86M-view ASMR Short.</p><small class="pnote">Photo: Central Park lake, Jan 30, 2026</small></div>
+            </div>
+          </li>
+          <li class="moment rv" tabindex="0">
+            <div class="card">
+              <figure class="shot"><img src="assets/photos/tl-2026-wild-ice.jpg" alt="A lone skater silhouetted on clear turquoise wild ice under a pink and orange sunset" loading="lazy" style="object-position:50% 58%"></figure>
+              <div class="blurb"><time datetime="2026-02">Feb 2026</time><h3>Chasing wild ice</h3><p>Out past the city for clear, natural ice, skated right as the sun went down.</p></div>
             </div>
           </li>
           <li class="moment rv" tabindex="0">
@@ -1830,6 +1928,35 @@ button.lb-r:hover{color:var(--ice);text-decoration:underline;text-decoration-col
     vid.addEventListener('play', sync); vid.addEventListener('pause', sync); sync();
     if ('IntersectionObserver' in window)
       new IntersectionObserver(([en]) => { if (en.isIntersecting && !userPaused) vid.play().catch(() => {}); else if (!vid.paused) vid.pause(); }, { threshold: .25 }).observe($('.film-card'));
+  }
+
+  /* ---------- clips: load when close, play only while mostly on screen; the button pauses one for good ---------- */
+  const clipsEl = $('#clips');
+  if (clipsEl){
+    const posters = () => $$('video', clipsEl).forEach(v => { if (!v.poster) v.poster = v.dataset.poster; });
+    const load = v => { if (!v.dataset.src) return; if (!v.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; v.removeAttribute('data-src'); };
+    const io = 'IntersectionObserver' in window;
+    // all posters once the shelf is near the screen; each video only when its card starts to show
+    const near = io && new IntersectionObserver(([e]) => { if (e.isIntersecting){ posters(); near.disconnect(); } }, { rootMargin: '400px 0px' });
+    const seen = io && new IntersectionObserver(es => es.forEach(e => {
+      const c = e.target, v = $('video', c);
+      if (e.isIntersecting) load(v);
+      if (e.intersectionRatio >= .6 && !c._held) v.play().catch(() => {}); else if (!v.paused) v.pause();
+    }), { threshold: [0, .6, 1] });
+    if (near) near.observe(clipsEl);
+    $$('.clip', clipsEl).forEach(c => {
+      const v = $('video', c), b = $('.clip-tog', c), cap = $('figcaption', c).lastChild.textContent;
+      c._held = RM;
+      const sync = () => { const p = v.paused; b.setAttribute('aria-pressed', String(p)); b.setAttribute('aria-label', (p ? 'Play: ' : 'Pause: ') + cap); };
+      b.addEventListener('click', () => { load(v); if (v.paused){ c._held = false; v.play().catch(() => {}); } else { c._held = true; v.pause(); } });
+      v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+      if (io) seen.observe(c); else load(v);
+    });
+    const prev = $('#clprev'), next = $('#clnext');
+    const edge = () => { prev.disabled = clipsEl.scrollLeft < 8; next.disabled = clipsEl.scrollLeft + clipsEl.clientWidth > clipsEl.scrollWidth - 8; };
+    const step = d => clipsEl.scrollBy({ left: d * clipsEl.clientWidth * .75, behavior: RM ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    clipsEl.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
   }
 
   /* ---------- 1.5B+ : reels spin and land, then frost flash + ice spray off the number. Click to spin again. ---------- */
