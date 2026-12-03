@@ -1,0 +1,64 @@
+{
+  "countries": [
+    { "name": "United States", "code": "US" },
+    { "name": "Canada", "code": "CA" },
+    { "name": "Germany", "code": "DE" }
+  ],
+  "places": [
+    {
+      "name": "Wollman Rink",
+      "where": "Central Park",
+      "city": "New York City",
+      "country": "United States",
+      "lat": 40.7679,
+      "lon": -73.9745,
+      "when": "",
+      "note": "Home ice. My first long-form video, Wollman Rink After-Hours, was shot here.",
+      "video": "https://www.youtube.com/watch?v=ygJogphkbmo"
+    },
+    {
+      "name": "The Lake, frozen over",
+      "where": "Central Park",
+      "city": "New York City",
+      "country": "United States",
+      "lat": 40.7762,
+      "lon": -73.9712,
+      "when": "Jan 2026",
+      "note": "Wild ice when the lake froze solid. The ASMR Short I filmed out here has 86M views.",
+      "video": "https://www.youtube.com/shorts/SiPChiI4qQA"
+    },
+    {
+      "name": "The Rink at Bryant Park",
+      "where": "Bryant Park",
+      "city": "New York City",
+      "country": "United States",
+      "lat": 40.7536,
+      "lon": -73.9832,
+      "when": "Nov 2026",
+      "note": "Reviewed it for the channel.",
+      "video": "https://www.youtube.com/shorts/xKY0ISQXlWo"
+    },
+    {
+      "name": "The Rink at American Dream",
+      "where": "American Dream",
+      "city": "East Rutherford, NJ",
+      "country": "United States",
+      "lat": 40.8091,
+      "lon": -74.0690,
+      "when": "Fall 2026",
+      "note": "Sessions and shoots with one of the brands I've worked with.",
+      "video": ""
+    },
+    {
+      "name": "Rideau Canal Skateway",
+      "where": "",
+      "city": "Ottawa",
+      "country": "Canada",
+      "lat": 45.4131,
+      "lon": -75.6863,
+      "when": "",
+      "note": "7.8 km of naturally frozen canal through the city. I tried to skate the whole thing as fast as I could.",
+      "video": "https://www.youtube.com/watch?v=7pnK9UbLRkE"
+    }
+  ]
+}

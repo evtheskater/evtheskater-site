@@ -30,6 +30,39 @@ nothing when the numbers haven't changed. Add `--no-push` to try it without publ
 
 Pushes use a deploy key that only has access to this repository (`git config core.sshCommand`).
 
+## Rink map (`rinks.json`)
+
+The Map page reads `rinks.json`. To add a place, copy one of the entries in `places` and change it:
+
+```json
+{
+  "name": "Rockefeller Center Rink",
+  "where": "Rockefeller Center",
+  "city": "New York City",
+  "country": "United States",
+  "lat": 40.7587,
+  "lon": -73.9787,
+  "when": "Dec 2025",
+  "note": "One line about skating there.",
+  "video": "https://www.youtube.com/shorts/VIDEO_ID"
+}
+```
+
+- `lat` / `lon`: in Google Maps, right-click the rink and click the numbers at the top of the menu to copy them.
+  The first number is `lat`, the second is `lon`. Leave both out and the place is listed but gets no pin.
+- Places with the same `city` share one pin. `where`, `when`, `note` and `video` can be left empty.
+- A country listed in `countries` lights up on the map even before it has places. `code` is the two-letter
+  country code used for its flag (US, CA, DE, ...).
+
+The map outlines come from Natural Earth (via the `world-atlas` package on jsDelivr), loaded when someone opens
+the Map page.
+
+## Learn to skate
+
+The tutorials are the `FIRST` and `LEVELS` lists in the script in `index.html`: YouTube video id, title, length
+and view count. Thumbnails and the player load from YouTube. Ticked-off lessons are saved in the visitor's own
+browser only.
+
 ## Preview locally
 
 ```bash
