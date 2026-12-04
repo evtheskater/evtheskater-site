@@ -1,0 +1,10 @@
+# /api/poll and /api/vote both go to poll.php (see the top of that file).
+Options -Indexes
+RewriteEngine On
+RewriteRule ^poll$ poll.php?action=poll [QSA,L]
+RewriteRule ^vote$ poll.php?action=vote [QSA,L]
+
+# youtube-count.php only runs from the cron job, never from the web.
+<Files "youtube-count.php">
+    Require all denied
+</Files>
