@@ -7,9 +7,13 @@ Usage:
     python3 upload.py index.html               # only these files or folders
     python3 upload.py --dry-run                # list what would be sent, send nothing
     python3 upload.py --check                  # test the connection, send nothing
+    python3 upload.py --flush                  # only empty SiteGround's page cache, send nothing
 
 Only what's in SITE is ever sent: never README.md, the scripts, or .git. Nothing on SiteGround is deleted.
 Uploads stay off until --go-live; before that only --check and --dry-run reach the server.
+
+After an upload that includes more than the JSON data files, it empties SiteGround's dynamic cache. That cache
+otherwise keeps serving the old homepage at / for visitors after index.html changes.
 
 Where it goes is set in this folder's own git settings (they stay on this computer, never committed):
     git config siteground.ssh  USER@HOST     # Site Tools > Devs > SSH Keys Manager > key menu > SSH Credentials
@@ -27,6 +31,11 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = ["index.html", "assets", "api", "counts.json", "videos.json", "rinks.json"]
 KEY = pathlib.Path.home() / ".ssh" / "evtheskater_siteground"
+# The page fetches these with ?t=<now>, so the page cache never serves them stale: uploading only them needs no flush
+# (that keeps the hourly counts upload from emptying the cache every hour).
+DATA = {"counts.json", "videos.json", "rinks.json"}
+# evtheskater.com's id in Site Tools: the main domain of this SiteGround site (site-tools-client domain-all list)
+DOMAIN_ID = "1"
 
 
 def setting(name: str) -> str:
@@ -82,11 +91,35 @@ def upload(items, dry_run=False) -> int:
     if dry_run:
         cmd[1:1] = ["--dry-run", "-v"]
     r = subprocess.run(cmd, cwd=HERE)
-    if r.returncode == 0:
-        print("dry run, nothing sent" if dry_run else "uploaded to SiteGround: " + ", ".join(items))
-    else:
+    if r.returncode != 0:
         print(f"upload to SiteGround failed (rsync exit {r.returncode})", file=sys.stderr)
-    return r.returncode
+        return r.returncode
+    if dry_run:
+        print("dry run, nothing sent")
+        return 0
+    print("uploaded to SiteGround: " + ", ".join(items))
+    if set(items) <= DATA:
+        return 0
+    return flush()
+
+
+def flush() -> int:
+    """Empty SiteGround's dynamic cache, so visitors get the new index.html instead of the cached copy."""
+    t = target()
+    if t is None:
+        print("SiteGround isn't set up yet (git config siteground.ssh is empty)")
+        return 1
+    ssh, port, _ = t
+    # The same call SiteGround's own tools make; it answers with JSON that says "msg":"OK"
+    r = subprocess.run([*ssh_cmd(port), ssh, f"site-tools-client domain-all update id={DOMAIN_ID} flush_cache=1 -J"],
+                       capture_output=True, text=True)
+    if r.returncode == 0 and '"msg":"OK"' in r.stdout.replace(" ", ""):
+        print("SiteGround's page cache emptied")
+        return 0
+    print("the files are on SiteGround, but emptying its page cache failed, so visitors may still get the old page."
+          " Empty it in Site Tools > Speed > Caching, or run: python3 upload.py --flush", file=sys.stderr)
+    print((r.stdout + r.stderr).strip()[:300], file=sys.stderr)
+    return 1
 
 
 def main() -> int:
@@ -95,9 +128,12 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="list what would be sent, send nothing")
     ap.add_argument("--check", action="store_true", help="test the connection, send nothing")
     ap.add_argument("--go-live", action="store_true", help="switch uploads on, then send the whole site")
+    ap.add_argument("--flush", action="store_true", help="only empty SiteGround's page cache, send nothing")
     args = ap.parse_args()
     if args.check:
         return check()
+    if args.flush:
+        return flush()
     if args.go_live:
         if target() is None:
             print("SiteGround isn't set up yet (git config siteground.ssh is empty)")

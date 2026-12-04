@@ -15,11 +15,17 @@ python3 upload.py             # the whole site again, after a change (only chang
 python3 upload.py index.html  # just one file
 python3 upload.py --dry-run   # list what would be sent, send nothing
 python3 upload.py --check     # test the connection, send nothing
+python3 upload.py --flush     # only empty SiteGround's page cache, send nothing
 ```
 
 `upload.py` copies only the site's own files (`index.html`, `assets/`, `api/`, `counts.json`, `videos.json`,
 `rinks.json`) into `public_html` over SSH, never the scripts or this README, and never deletes anything there.
 Until `--go-live`, every upload (including the hourly counts) is skipped.
+
+SiteGround's dynamic cache keeps serving the old homepage at `/` after `index.html` changes, so every upload that
+sends more than the JSON files empties it afterwards (`site-tools-client` over SSH). The hourly counts upload doesn't
+need to: the page fetches the JSON with `?t=<now>`, which the cache never serves. SiteGround also tells browsers to
+keep static files for 180 days, so give a changed photo or clip a new file name instead of replacing it in place.
 
 Done already: the empty site for evtheskater.com on SiteGround (Virginia), the key
 `~/.ssh/evtheskater_siteground.pub` imported in Site Tools > Devs > SSH Keys Manager, and this folder's settings
