@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-06T18:07:28Z",
+ "updated": "2026-12-06T19:07:25Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "udWFrTxERvE",
+   "title": "How Long Until OLYMPIAN Does a Trick I Can’t?",
+   "views": 592,
+   "published": "2026-12-06T18:26:46+00:00",
+   "long": false
+  },
+  {
    "id": "bO6mtf-MPXw",
    "title": "First FREESTYLE Ice Skates?!",
-   "views": 16424,
+   "views": 17353,
    "published": "2026-12-06T00:35:14+00:00",
    "long": false
   },
   {
    "id": "03FU0MKU0F0",
    "title": "Rating Ice Testing Methods",
-   "views": 23262,
+   "views": 23274,
    "published": "2026-12-04T03:39:59+00:00",
    "long": false
   },
   {
    "id": "ARZfwXR2l8c",
    "title": "How Long Will It Take My Bro To Become An Ice Skating PRO?",
-   "views": 5856,
+   "views": 5909,
    "published": "2026-12-03T05:36:21+00:00",
-   "long": false
-  },
-  {
-   "id": "N7UQsleOf98",
-   "title": "Bryant Park Tree Lighting!",
-   "views": 7919,
-   "published": "2026-12-02T02:24:17+00:00",
    "long": false
   }
  ],
@@ -304,7 +304,7 @@
   {
    "key": "challenges",
    "name": "Challenges",
-   "count": 83,
+   "count": 84,
    "videos": [
     {
      "id": "ekAZp7Jdbc4",
@@ -653,6 +653,7 @@
   "irKEg0z577E",
   "oQlGMgvSWJ0",
   "rrlp2MMoPig",
+  "udWFrTxERvE",
   "w7gNNeTCy9I",
   "ypOltclCnl0"
  ]
