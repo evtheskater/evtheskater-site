@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-09T03:07:51Z",
+ "updated": "2026-12-09T04:07:20Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "0ukUg0xeXes",
+   "title": "Hockey Player Vs Figure Skater!",
+   "views": 2,
+   "published": "2026-12-09T04:04:34+00:00",
+   "long": false
+  },
+  {
    "id": "FDP309O9pGs",
    "title": "How Long Before OLYMPIAN Ashley Cain Does A Trick I Can’t?",
-   "views": 22716,
+   "views": 27845,
    "published": "2026-12-08T04:39:24+00:00",
    "long": false
   },
   {
    "id": "udWFrTxERvE",
    "title": "How Long Until OLYMPIAN Does a Trick I Can’t?",
-   "views": 46314,
+   "views": 47065,
    "published": "2026-12-06T18:26:46+00:00",
    "long": false
   },
   {
    "id": "bO6mtf-MPXw",
    "title": "First FREESTYLE Ice Skates?!",
-   "views": 31065,
+   "views": 31167,
    "published": "2026-12-06T00:35:14+00:00",
-   "long": false
-  },
-  {
-   "id": "03FU0MKU0F0",
-   "title": "Rating Ice Testing Methods",
-   "views": 24084,
-   "published": "2026-12-04T03:39:59+00:00",
    "long": false
   }
  ],
@@ -304,7 +304,7 @@
   {
    "key": "challenges",
    "name": "Challenges",
-   "count": 84,
+   "count": 85,
    "videos": [
     {
      "id": "ekAZp7Jdbc4",
@@ -639,6 +639,7 @@
  ],
  "seen": [
   "03FU0MKU0F0",
+  "0ukUg0xeXes",
   "4v-J8b1TGm0",
   "6b-SQBe-Q9Q",
   "7S_T6-HAp7U",
