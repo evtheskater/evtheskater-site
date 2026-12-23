@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-23T02:11:46Z",
+ "updated": "2026-12-23T18:15:33Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "PIYnH617ZXA",
+   "title": "Learn to Ice Skate in 1 Min!",
+   "views": 13617,
+   "published": "2026-12-23T05:24:32+00:00",
+   "long": false
+  },
+  {
    "id": "SMI7NFbjgQI",
    "title": "Ice Skating Tips ALL Beginner MUST Know!",
-   "views": 31363,
+   "views": 36215,
    "published": "2026-12-22T03:22:40+00:00",
    "long": false
   },
   {
    "id": "zDtN2e8sR00",
    "title": "Code EVEREST10 at Ororo!",
-   "views": 6648,
+   "views": 7064,
    "published": "2026-12-20T21:57:14+00:00",
    "long": false
   },
   {
    "id": "EhVx0hqzX8g",
    "title": "How Long Before PRO Ice Skater Does Trick I Can’t…",
-   "views": 90866,
+   "views": 93181,
    "published": "2026-12-16T03:28:04+00:00",
-   "long": false
-  },
-  {
-   "id": "RCraCEqeEtg",
-   "title": "My Favorite Ice Screws!",
-   "views": 38467,
-   "published": "2026-12-16T03:27:26+00:00",
    "long": false
   }
  ],
@@ -115,7 +115,7 @@
   {
    "key": "tutorials",
    "name": "Tutorials",
-   "count": 100,
+   "count": 101,
    "videos": [
     {
      "id": "Rj2WRR2I1wc",
@@ -650,6 +650,7 @@
   "FDP309O9pGs",
   "Kj7MTapulW8",
   "N7UQsleOf98",
+  "PIYnH617ZXA",
   "RCraCEqeEtg",
   "SMI7NFbjgQI",
   "SmqyqTRMlag",
