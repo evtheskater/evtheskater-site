@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-25T15:38:16Z",
+ "updated": "2026-12-28T23:32:33Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "bTRLOUPcRcU",
+   "title": "How to Never Get Injured While Falling",
+   "views": 7672,
+   "published": "2026-12-28T07:10:21+00:00",
+   "long": false
+  },
+  {
+   "id": "HTISci6knZM",
+   "title": "I Learned To Skate in 1 Day…",
+   "views": 535801,
+   "published": "2026-12-27T06:56:51+00:00",
+   "long": false
+  },
+  {
+   "id": "1nQsBg5uYXw",
+   "title": "Ice Skating Expectations vs Reality😂",
+   "views": 22315,
+   "published": "2026-12-25T23:15:03+00:00",
+   "long": false
+  },
+  {
    "id": "fr5DmFWxd2Q",
    "title": "#ad Who Can Spray Over The Can? @bloomnutrition",
-   "views": 165317,
+   "views": 1263251,
    "published": "2026-12-24T18:07:28+00:00",
-   "long": false
-  },
-  {
-   "id": "PlYYOY4yo0I",
-   "title": "You're Tying Your Skates WRONG ⛸️",
-   "views": 15056,
-   "published": "2026-12-23T21:55:41+00:00",
-   "long": false
-  },
-  {
-   "id": "PIYnH617ZXA",
-   "title": "Learn to Ice Skate in 1 Min!",
-   "views": 22165,
-   "published": "2026-12-23T05:24:32+00:00",
-   "long": false
-  },
-  {
-   "id": "SMI7NFbjgQI",
-   "title": "Ice Skating Tips ALL Beginner MUST Know!",
-   "views": 47632,
-   "published": "2026-12-22T03:22:40+00:00",
    "long": false
   }
  ],
@@ -115,7 +115,7 @@
   {
    "key": "tutorials",
    "name": "Tutorials",
-   "count": 101,
+   "count": 103,
    "videos": [
     {
      "id": "Rj2WRR2I1wc",
@@ -304,7 +304,7 @@
   {
    "key": "challenges",
    "name": "Challenges",
-   "count": 86,
+   "count": 87,
    "videos": [
     {
      "id": "ekAZp7Jdbc4",
@@ -640,6 +640,7 @@
  "seen": [
   "03FU0MKU0F0",
   "0ukUg0xeXes",
+  "1nQsBg5uYXw",
   "4v-J8b1TGm0",
   "6b-SQBe-Q9Q",
   "7S_T6-HAp7U",
@@ -648,6 +649,7 @@
   "EVvFSddJPlU",
   "EhVx0hqzX8g",
   "FDP309O9pGs",
+  "HTISci6knZM",
   "Kj7MTapulW8",
   "N7UQsleOf98",
   "PIYnH617ZXA",
@@ -658,6 +660,7 @@
   "WavPfl5cqu4",
   "Y0ypDzTHs0Y",
   "bO6mtf-MPXw",
+  "bTRLOUPcRcU",
   "fr5DmFWxd2Q",
   "iV9ZLdQlJ9A",
   "irKEg0z577E",
