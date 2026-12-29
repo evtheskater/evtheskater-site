@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-28T23:32:33Z",
+ "updated": "2026-12-29T16:20:41Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "kFgwOJwWhtY",
+   "title": "Rating Rockefeller Rink - Day 4",
+   "views": 4113,
+   "published": "2026-12-29T00:40:00+00:00",
+   "long": false
+  },
+  {
    "id": "bTRLOUPcRcU",
    "title": "How to Never Get Injured While Falling",
-   "views": 7672,
+   "views": 11486,
    "published": "2026-12-28T07:10:21+00:00",
    "long": false
   },
   {
    "id": "HTISci6knZM",
    "title": "I Learned To Skate in 1 Day…",
-   "views": 535801,
+   "views": 629220,
    "published": "2026-12-27T06:56:51+00:00",
    "long": false
   },
   {
    "id": "1nQsBg5uYXw",
    "title": "Ice Skating Expectations vs Reality😂",
-   "views": 22315,
+   "views": 23631,
    "published": "2026-12-25T23:15:03+00:00",
-   "long": false
-  },
-  {
-   "id": "fr5DmFWxd2Q",
-   "title": "#ad Who Can Spray Over The Can? @bloomnutrition",
-   "views": 1263251,
-   "published": "2026-12-24T18:07:28+00:00",
    "long": false
   }
  ],
@@ -304,7 +304,7 @@
   {
    "key": "challenges",
    "name": "Challenges",
-   "count": 87,
+   "count": 88,
    "videos": [
     {
      "id": "ekAZp7Jdbc4",
@@ -664,6 +664,7 @@
   "fr5DmFWxd2Q",
   "iV9ZLdQlJ9A",
   "irKEg0z577E",
+  "kFgwOJwWhtY",
   "oQlGMgvSWJ0",
   "rrlp2MMoPig",
   "udWFrTxERvE",
