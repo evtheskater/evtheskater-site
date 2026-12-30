@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-29T19:39:34Z",
+ "updated": "2026-12-30T10:39:28Z",
  "channel": "UCFZ7tUfV-BXWeS7BLTthi_A",
  "total": 515,
  "latest": [
   {
+   "id": "frl4kS8nd1E",
+   "title": "EVERY Type of Skate Sound - Which is Best?",
+   "views": 3055,
+   "published": "2026-12-30T07:23:55+00:00",
+   "long": false
+  },
+  {
    "id": "kFgwOJwWhtY",
    "title": "Rating Rockefeller Rink - Day 4",
-   "views": 4983,
+   "views": 7039,
    "published": "2026-12-29T00:40:00+00:00",
    "long": false
   },
   {
    "id": "bTRLOUPcRcU",
    "title": "How to Never Get Injured While Falling",
-   "views": 11842,
+   "views": 13329,
    "published": "2026-12-28T07:10:21+00:00",
    "long": false
   },
   {
    "id": "HTISci6knZM",
    "title": "I Learned To Skate in 1 Day…",
-   "views": 657202,
+   "views": 835336,
    "published": "2026-12-27T06:56:51+00:00",
-   "long": false
-  },
-  {
-   "id": "1nQsBg5uYXw",
-   "title": "Ice Skating Expectations vs Reality😂",
-   "views": 24371,
-   "published": "2026-12-25T23:15:03+00:00",
    "long": false
   }
  ],
@@ -243,7 +243,7 @@
   {
    "key": "types",
    "name": "Types of skaters",
-   "count": 47,
+   "count": 48,
    "videos": [
     {
      "id": "z-SmT2cpxxk",
@@ -662,6 +662,7 @@
   "bO6mtf-MPXw",
   "bTRLOUPcRcU",
   "fr5DmFWxd2Q",
+  "frl4kS8nd1E",
   "iV9ZLdQlJ9A",
   "irKEg0z577E",
   "kFgwOJwWhtY",
